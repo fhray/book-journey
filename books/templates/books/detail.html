@@ -1,0 +1,9 @@
+<fieldset>
+    <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
+    <h3>Check-ins:</h3>
+    <ul>
+    {% for checkin in book.checkins.all %}
+        <li>{{ checkin.checkin_time }} at {{ checkin.location_name }}</li>
+    {% endfor %}
+    </ul>
+</fieldset>
