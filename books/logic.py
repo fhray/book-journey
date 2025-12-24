@@ -1,6 +1,7 @@
 import random
 
 from django.contrib.gis.geos import Point
+from django.utils import timezone
 from geopy import Location
 
 from .models import Book, CheckIn
@@ -50,10 +51,10 @@ def create_random_codename() -> str:
     return codeword
 
 
-def create_new_checkin(book: Book, location: Location, notes: str) -> CheckIn:
+def create_new_checkin(book: Book, location: Location, notes: str, time: timezone.datetime) -> CheckIn:
     """Create and return a new CheckIn instance."""
 
     location_point = Point(location.longitude, location.latitude)  # Note: Point takes (longitude, latitude)
-    checkin = CheckIn(book=book, location=location_point, location_name=location.address, notes=notes)
+    checkin = CheckIn(book=book, location=location_point, location_name=location.address, notes=notes, checkin_time=time)
     checkin.save()
     return checkin

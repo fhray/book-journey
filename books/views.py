@@ -1,4 +1,5 @@
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.views import generic
 
 from books.forms import BookForm, CheckInForm
@@ -60,7 +61,21 @@ def checkin_at_location(request, pk):
                     {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
                 )
             notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
-            checkin = create_new_checkin(book, location, notes)
+            checkin_time = timezone.now()
+            if not form.cleaned_data.get("checkin_time_now"):
+                manual_date = form.cleaned_data.get("checkin_manual_date")
+                if manual_date:
+                    checkin_time = timezone.make_aware(
+                        timezone.datetime(
+                            year=manual_date.year,
+                            month=manual_date.month,
+                            day=manual_date.day,
+                            hour=12,  # set to noon to avoid timezone issues
+                            minute=0,
+                            second=0,
+                        )
+                    )
+            checkin = create_new_checkin(book, location, notes, checkin_time)
             print(f"Check-in created: {checkin}")
             return redirect(f"/books/{book.id}")  # Redirect after successful POST
 
