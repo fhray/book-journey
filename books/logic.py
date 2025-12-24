@@ -10,7 +10,7 @@ from .models import Book, CheckIn
 def create_new_book(title, author, language=None, pub_year=None) -> Book:
     """Create and return a new Book instance."""
     codename = create_random_codename()
-    while Book.objects.filter(codename=codename).exists():  # make sure to create a unique codename
+    while Book.objects.filter(codename=codename).exists() or len(codename) >= 22:  # make sure to create a unique codename
         codename = create_random_codename()
     if language:
         language = language.lower()

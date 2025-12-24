@@ -8,5 +8,4 @@ urlpatterns = [
     path("new", views.new_book, name="new"),
     path("<int:pk>/", views.DetailView.as_view(), name="detail"),
     path("<int:pk>/checkin/", views.checkin_at_location, name="checkin"),
-    # path("<int:question_id>/vote/", views.vote, name="vote"),
 ]
