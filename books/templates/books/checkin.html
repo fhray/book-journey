@@ -1,0 +1,14 @@
+<fieldset>
+    <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
+    {% if latest_location %}
+    <h2>This books last known location is: {{ latest_location.location_name }}. Checked in at {{ latest_location.checkin_time }}.</h3>
+    <h3>Would you like to update its location?</h2>
+    {% else %}
+    <h2>This book has not been checked in anywhere yet.</h3>
+    <h3>Would you like to create the first check-in?</h2>
+    {% endif %}
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Check In">
+</fieldset>

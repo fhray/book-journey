@@ -1,6 +1,9 @@
 import random
 
-from .models import Book
+from django.contrib.gis.geos import Point
+from geopy import Location
+
+from .models import Book, CheckIn
 
 
 def create_new_book(title, author, language=None, pub_year=None) -> Book:
@@ -15,7 +18,7 @@ def create_new_book(title, author, language=None, pub_year=None) -> Book:
     return book
 
 
-def load_words(path):
+def load_words(path) -> list[str]:
     with open(path) as f:
         return [line.strip() for line in f]
 
@@ -45,3 +48,12 @@ def create_random_codename() -> str:
         verb2=random.choice(verbs).capitalize(),
     )
     return codeword
+
+
+def create_new_checkin(book: Book, location: Location, notes: str) -> CheckIn:
+    """Create and return a new CheckIn instance."""
+
+    location_point = Point(location.longitude, location.latitude)  # Note: Point takes (longitude, latitude)
+    checkin = CheckIn(book=book, location=location_point, location_name=location.address, notes=notes)
+    checkin.save()
+    return checkin
