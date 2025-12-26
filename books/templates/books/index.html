@@ -1,11 +1,21 @@
 {% load static %}
 
-{% if all_books_list %}
-    <ul>
-    {% for book in all_books_list %}
-        <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
-    {% endfor %}
-    </ul>
-{% else %}
-    <p>No books are available.</p>
+{% if index_object.msg %}
+    <p>{{ index_object.msg }}</p>
+{% endif %}
+{% if index_object.logged_in %}
+    <h2>Your Books</h2>
+    {% if index_object.books %}
+        <ul>
+        {% for book in index_object.books %}
+            <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You don't have any books yet. Add your first!</p>
+    {% endif %}
+    <form action="/books/new" method="get">
+        <input type="submit" value="Add a New Book" />
+    </form>
+
 {% endif %}

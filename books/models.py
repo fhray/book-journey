@@ -1,5 +1,8 @@
+from django.conf import settings
 from django.contrib.gis.db import models as gis_models
 from django.db import models
+
+User = settings.AUTH_USER_MODEL
 
 
 class Book(models.Model):
@@ -8,6 +11,9 @@ class Book(models.Model):
     author = models.CharField(max_length=200, blank=False, null=False)
     language = models.CharField(max_length=50, blank=True, null=True)
     pub_year = models.IntegerField("year published", blank=True, null=True)
+
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name="created_by", blank=True, null=True)
+    readers = models.ManyToManyField(User, related_name="readers", blank=True)
 
     def __str__(self):
         return f"{self.title} ({self.author})"

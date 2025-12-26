@@ -32,3 +32,7 @@ class CheckInForm(forms.Form):
             raise forms.ValidationError("Notes cannot exceed 1500 characters.")
 
         return cleaned_data
+
+
+class FollowForm(forms.Form):
+    codename = forms.CharField(label="Codename of book to follow", max_length=50)
