@@ -1,11 +1,27 @@
 {% load static %}
 
-{% if all_books_list %}
-    <ul>
-    {% for book in all_books_list %}
-        <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
-    {% endfor %}
-    </ul>
+{% if index_object.msg %}
+    <p>{{ index_object.msg }}</p>
+{% endif %}
+{% if index_object.logged_in %}
+    <h2>Your Books</h2>
+    {% if index_object.books %}
+        <ul>
+        {% for book in index_object.books %}
+            <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You don't have any books yet. Add your first or follow one!</p>
+    {% endif %}
+    <form action="/books/new" method="get">
+        <input type="submit" value="Add a New Book" />
+    </form>
+    <form action="/books/follow" method="get">
+        <input type="submit" value="Follow a book" />
+    </form>
 {% else %}
-    <p>No books are available.</p>
+    <h2>Welcome to Book Journey!</h2>
+    <p><a href="/accounts/login/">Log in</a> to start tracking your books' journeys, or <a href="/accounts/signup/">sign up</a> for an account!</p>
+    <p>Found a book on its journey? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>
 {% endif %}

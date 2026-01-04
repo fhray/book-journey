@@ -32,3 +32,13 @@ class CheckInForm(forms.Form):
             raise forms.ValidationError("Notes cannot exceed 1500 characters.")
 
         return cleaned_data
+
+
+class GetBookForm(forms.Form):
+    codename = forms.CharField(label="Codename of book", max_length=50)
+    step = forms.CharField(widget=forms.HiddenInput(), initial="get_book")
+
+
+class LocationForm(forms.Form):
+    location_name = forms.CharField(label="Location (Town, Country)", max_length=100)
+    step = forms.CharField(widget=forms.HiddenInput(), initial="set_location")

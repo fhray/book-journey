@@ -10,13 +10,19 @@ from .models import Book, CheckIn
 def create_new_book(title, author, language=None, pub_year=None) -> Book:
     """Create and return a new Book instance."""
     codename = create_random_codename()
-    while Book.objects.filter(codename=codename).exists() or len(codename) >= 22:  # make sure to create a unique codename
+    while Book.objects.filter(codename=codename).exists() or len(codename) >= 21:  # make sure to create a unique codename
         codename = create_random_codename()
     if language:
         language = language.lower()
     book = Book(codename=codename, title=title, author=author, language=language, pub_year=pub_year)
     book.save()
     return book
+
+
+def set_book_owner(book: Book, user) -> None:
+    """Set the creator/owner of a book."""
+    book.created_by = user
+    book.save()
 
 
 def load_words(path) -> list[str]:
@@ -58,3 +64,29 @@ def create_new_checkin(book: Book, location: Location, notes: str, time: timezon
     checkin = CheckIn(book=book, location=location_point, location_name=location.address, notes=notes, checkin_time=time)
     checkin.save()
     return checkin
+
+
+def add_reader_to_book(book: Book, user) -> None:
+    """Add a user as a reader to a book."""
+    book.readers.add(user)
+    book.save()
+    print("User", user, "added as reader to book", book)
+    print("User", user, "is reading ", user.readers.count(), "books now.")
+
+
+def get_last_known_location_str(book: Book) -> str | None:
+    """Get the last known location of a book as a string."""
+    latest_checkin = book.checkins.order_by("-checkin_time").first()
+    if latest_checkin:
+        return latest_checkin.location_name
+    else:
+        return None
+
+
+def get_last_checkin_time(book: Book) -> timezone.datetime | None:
+    """Get the time of the last check-in of a book."""
+    latest_checkin = book.checkins.order_by("-checkin_time").first()
+    if latest_checkin:
+        return latest_checkin.checkin_time
+    else:
+        return None

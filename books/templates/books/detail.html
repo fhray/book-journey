@@ -7,3 +7,6 @@
     {% endfor %}
     </ul>
 </fieldset>
+<form action="/books/{{ book.id }}/checkin" method="get">
+        <input type="submit" value="Check-in at a new location" />
+    </form>
