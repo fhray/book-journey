@@ -4,7 +4,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views import generic
 
-from books.forms import BookForm, CheckInForm, GetBookForm, LocationForm
+from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
 from .geo import find_location_by_name
 from .logic import add_reader_to_book, create_new_book, create_new_checkin, get_last_known_location_str, set_book_owner
@@ -138,7 +138,7 @@ def anonymous_checkin(request):
                     last_locations_str = get_last_known_location_str(book)
                     request.session["checkin_book_id"] = book.id
                     print("Found book for anonymous check-in:", book)
-                    form = LocationForm()
+                    form = AnonymousCheckinForm()
                     return render(
                         request, "books/anonymous_checkin.html", {"form": form, "book": book, "last_locations_str": last_locations_str}
                     )
@@ -147,7 +147,7 @@ def anonymous_checkin(request):
                     print("Anonymous check-in: book not found for codename:", codename)
                     return render(request, "books/anonymous_checkin.html", {"form": form, "error_msg": error_msg})
         elif step == "set_location":
-            form = LocationForm(request.POST)
+            form = AnonymousCheckinForm(request.POST)
             if form.is_valid():
                 book_id = request.session.get("checkin_book_id")
                 if not book_id:
@@ -161,7 +161,8 @@ def anonymous_checkin(request):
                     return render(request, "books/anonymous_checkin.html", {"form": form, "error": error_msg})
 
                 checkin_time = timezone.now()
-                checkin = create_new_checkin(book, location, notes="Anonymous check-in", time=checkin_time)
+                notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
+                checkin = create_new_checkin(book, location, notes=notes, time=checkin_time)
                 print(f"Anonymous check-in created: {checkin}")
                 return render(request, "books/anonymous_checkin.html", {"success": True})
 
