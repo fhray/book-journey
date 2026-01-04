@@ -4,10 +4,10 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views import generic
 
-from books.forms import BookForm, CheckInForm, FollowForm
+from books.forms import BookForm, CheckInForm, GetBookForm, LocationForm
 
 from .geo import find_location_by_name
-from .logic import create_new_book, create_new_checkin, set_book_owner
+from .logic import add_reader_to_book, create_new_book, create_new_checkin, get_last_known_location_str, set_book_owner
 from .models import Book
 
 
@@ -18,7 +18,6 @@ class IndexView(generic.ListView, LoginRequiredMixin):
 
     def get_queryset(self):
         user = self.request.user
-        print("User", user)
         if user.is_anonymous:
             return {"books": Book.objects.none(), "msg": "Please log in or create an account to see your books.", "logged_in": False}
         if user.is_superuser:
@@ -108,16 +107,64 @@ def checkin_at_location(request, pk):
 
 
 def follow(request):
+    user = request.user
+    if user.is_anonymous:
+        return redirect("books/please_login.html")
     if request.method == "POST":
-        form = FollowForm(request.POST)
+        form = GetBookForm(request.POST)
         if form.is_valid():
             codename = form.cleaned_data["codename"]
             try:
                 book = Book.objects.get(codename=codename)
+                add_reader_to_book(book, user)
                 return redirect(f"/books/{book.id}/")
             except Book.DoesNotExist:
                 error_msg = f"Sorry, no book with codename '{codename}' was found."
                 return render(request, "books/follow.html", {"form": form, "error": error_msg})
     else:
-        form = FollowForm()
+        form = GetBookForm()
     return render(request, "books/follow.html", {"form": form})
+
+
+def anonymous_checkin(request):
+    if request.method == "POST":
+        step = request.POST.get("step")
+        if step == "get_book":
+            form = GetBookForm(request.POST)
+            if form.is_valid():
+                codename = form.cleaned_data["codename"]
+                try:
+                    book = Book.objects.get(codename=codename)
+                    last_locations_str = get_last_known_location_str(book)
+                    request.session["checkin_book_id"] = book.id
+                    print("Found book for anonymous check-in:", book)
+                    form = LocationForm()
+                    return render(
+                        request, "books/anonymous_checkin.html", {"form": form, "book": book, "last_locations_str": last_locations_str}
+                    )
+                except Book.DoesNotExist:
+                    error_msg = f"Sorry, no book with codename '{codename}' was found."
+                    print("Anonymous check-in: book not found for codename:", codename)
+                    return render(request, "books/anonymous_checkin.html", {"form": form, "error_msg": error_msg})
+        elif step == "set_location":
+            form = LocationForm(request.POST)
+            if form.is_valid():
+                book_id = request.session.get("checkin_book_id")
+                if not book_id:
+                    return redirect("/books/anonymous_checkin")  # session expired
+                book = Book.objects.get(id=book_id)
+
+                location_name = form.cleaned_data["location_name"]
+                location = find_location_by_name(location_name)
+                if not location:
+                    error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
+                    return render(request, "books/anonymous_checkin.html", {"form": form, "error": error_msg})
+
+                checkin_time = timezone.now()
+                checkin = create_new_checkin(book, location, notes="Anonymous check-in", time=checkin_time)
+                print(f"Anonymous check-in created: {checkin}")
+                return render(request, "books/anonymous_checkin.html", {"success": True})
+
+    else:
+        form = GetBookForm()
+    return render(request, "books/anonymous_checkin.html", {"form": form})

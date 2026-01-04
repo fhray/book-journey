@@ -69,6 +69,24 @@ def create_new_checkin(book: Book, location: Location, notes: str, time: timezon
 def add_reader_to_book(book: Book, user) -> None:
     """Add a user as a reader to a book."""
     book.readers.add(user)
+    book.save()
     print("User", user, "added as reader to book", book)
     print("User", user, "is reading ", user.readers.count(), "books now.")
-    book.save()
+
+
+def get_last_known_location_str(book: Book) -> str | None:
+    """Get the last known location of a book as a string."""
+    latest_checkin = book.checkins.order_by("-checkin_time").first()
+    if latest_checkin:
+        return latest_checkin.location_name
+    else:
+        return None
+
+
+def get_last_checkin_time(book: Book) -> timezone.datetime | None:
+    """Get the time of the last check-in of a book."""
+    latest_checkin = book.checkins.order_by("-checkin_time").first()
+    if latest_checkin:
+        return latest_checkin.checkin_time
+    else:
+        return None

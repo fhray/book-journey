@@ -28,3 +28,6 @@ class CheckIn(models.Model):
 
     def __str__(self):
         return f"Check-in of {self.book.codename} at {self.location_name} on {self.checkin_time}"
+
+    def checkin_date(self):
+        return self.checkin_time.date()

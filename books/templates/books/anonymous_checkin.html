@@ -1,0 +1,21 @@
+<h2>Update a books location!</h2>
+{% csrf_token %}
+{% if error_msg %}
+    <p style="color: red;">{{ error_msg }}</p>
+{% endif %}
+{% if success %}
+    <p style="color: green;">Thanks for the check-in! Why not create an account and follow this book on its journey?</p>
+{% endif %}
+{% if not success %}
+    {% if book %}
+        <p>You are updating the location for the book: <strong>{{ book.title }} by {{ book.author }}</strong></p>
+        <p>The last known location was: {{ last_locations_str }}</p>
+    {% else %}
+        <p>Please enter the codename of the book you found.</p>
+    {% endif %}
+    <form action="" method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Submit">
+    </form>
+{% endif %}
