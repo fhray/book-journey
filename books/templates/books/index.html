@@ -4,6 +4,7 @@
     <p>{{ index_object.msg }}</p>
 {% endif %}
 {% if index_object.logged_in %}
+    <p align="right">Logged in as {{ index_object.username }}</p>
     <h2>Your Books</h2>
     {% if index_object.books %}
         <ul>
@@ -17,8 +18,11 @@
     <form action="/books/new" method="get">
         <input type="submit" value="Add a New Book" />
     </form>
+    <form action="/books/checkin" method="get">
+        <input type="submit" value="Check in a book to a new location" />
+    </form>
     <form action="/books/follow" method="get">
-        <input type="submit" value="Follow a book" />
+        <input type="submit" value="Follow a book on its journey" />
     </form>
 {% else %}
     <h2>Welcome to Book Journey!</h2>

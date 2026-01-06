@@ -18,6 +18,16 @@ class Book(models.Model):
     def __str__(self):
         return f"{self.title} ({self.author})"
 
+    def user_is_reader_or_owner(self, user) -> bool:
+        """Check if a given user is either the creator/owner of the book or a reader."""
+        if user.is_anonymous:
+            return False
+        if self.created_by == user:
+            return True
+        if self.readers.filter(id=user.id).exists():
+            return True
+        return False
+
 
 class CheckIn(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="checkins")

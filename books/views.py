@@ -19,10 +19,19 @@ class IndexView(generic.ListView, LoginRequiredMixin):
     def get_queryset(self):
         user = self.request.user
         if user.is_anonymous:
-            return {"books": Book.objects.none(), "msg": "Please log in or create an account to see your books.", "logged_in": False}
+            return {"books": Book.objects.none(), "logged_in": False}
         if user.is_superuser:
-            return {"books": Book.objects.all(), "msg": "You are viewing all books as a superuser.", "logged_in": True}
-        return {"books": Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct(), "logged_in": True}
+            return {
+                "books": Book.objects.all(),
+                "msg": "You are viewing all books as a superuser.",
+                "logged_in": True,
+                "username": user.username,
+            }
+        return {
+            "books": Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct(),
+            "logged_in": True,
+            "username": user.username,
+        }
 
 
 class DetailView(generic.DetailView, LoginRequiredMixin):
@@ -32,6 +41,8 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
 
     def get_queryset(self):
         user = self.request.user
+        if user.is_anonymous:
+            return Book.objects.none()
         if user.is_superuser:
             return Book.objects.all()
         return Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct()
@@ -60,7 +71,27 @@ def new_book(request):
     return render(request, "books/new.html", {"form": form})
 
 
+def checkin_get_book(request):
+    user = request.user
+    if user.is_anonymous:
+        return redirect("books/please_login.html")
+    if request.method == "POST":
+        form = GetBookForm(request.POST)
+        if form.is_valid():
+            codename = form.cleaned_data["codename"]
+            try:
+                book = Book.objects.get(codename=codename)
+                return redirect(f"/books/{book.id}/checkin")
+            except Book.DoesNotExist:
+                error_msg = f"Sorry, no book with codename '{codename}' was found."
+                return render(request, "books/checkin_get_book.html", {"form": form, "error": error_msg})
+    else:
+        form = GetBookForm()
+    return render(request, "books/checkin_get_book.html", {"form": form})
+
+
 def checkin_at_location(request, pk):
+    """Creates a new checki-in for a given book. This will also add the user as a reader to the bookh"""
     book = Book.objects.get(pk=pk)
     latest_checkin = book.checkins.order_by("-checkin_time").first()
 
@@ -74,7 +105,7 @@ def checkin_at_location(request, pk):
                 error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
                 return render(
                     request,
-                    "books/checkin.html",
+                    "books/checkin_details.html",
                     {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
                 )
             notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
@@ -94,6 +125,9 @@ def checkin_at_location(request, pk):
                     )
             checkin = create_new_checkin(book, location, notes, checkin_time)
             print(f"Check-in created: {checkin}")
+            user = request.user
+            if not book.user_is_reader_or_owner(user):
+                add_reader_to_book(book, user)
             return redirect(f"/books/{book.id}")  # Redirect after successful POST
 
     # if a GET (or any other method) we'll create a blank form
@@ -101,7 +135,7 @@ def checkin_at_location(request, pk):
         form = CheckInForm()
     return render(
         request,
-        "books/checkin.html",
+        "books/checkin_details.html",
         {"book": book, "latest_location": latest_checkin, "error": None, "form": form},
     )
 
