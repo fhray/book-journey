@@ -4,7 +4,11 @@
     <p>{{ index_object.msg }}</p>
 {% endif %}
 {% if index_object.logged_in %}
-    <p align="right">Logged in as {{ index_object.username }}</p>
+    <p align="right">Hi, {{ index_object.username }}</p>
+    <form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit" style="float: right;">Log Out</button>
+</form>
     <h2>Your Books</h2>
     {% if index_object.books %}
         <ul>
