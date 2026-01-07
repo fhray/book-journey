@@ -13,8 +13,7 @@ from .models import Book
 
 class IndexView(generic.ListView, LoginRequiredMixin):
     template_name = "books/index.html"
-    context_object_name = "all_books_list"  # change how the queryset is referenced in response.context (default: "object_list")
-    context_object_name = "index_object"
+    context_object_name = "index_object"  # change how the queryset is referenced in response.context (default: "object_list")
 
     def get_queryset(self):
         user = self.request.user
@@ -91,7 +90,7 @@ def checkin_get_book(request):
 
 
 def checkin_at_location(request, pk):
-    """Creates a new checki-in for a given book. This will also add the user as a reader to the bookh"""
+    """Creates a new check-in for a given book. This will also add the user as a reader to the book."""
     book = Book.objects.get(pk=pk)
     latest_checkin = book.checkins.order_by("-checkin_time").first()
 
