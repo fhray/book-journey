@@ -188,6 +188,7 @@ def anonymous_checkin(request):
                 book = Book.objects.get(id=book_id)
 
                 location_name = form.cleaned_data["location_name"]
+                print("Anonymous check-in: looking for location:", location_name, "(User input)")
                 location = find_location_by_name(location_name)
                 if not location:
                     error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
