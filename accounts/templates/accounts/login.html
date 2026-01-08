@@ -1,0 +1,7 @@
+<h2>Log in to your Bookjourney account</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form }}
+  <button type="submit">Log In</button>
+  <p><a href="{% url 'password_reset' %}">Password Reset</a></p>
+</form>

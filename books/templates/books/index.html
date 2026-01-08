@@ -1,10 +1,16 @@
 {% load static %}
 
+
+{% if index_object.logged_in %}
+    <p align="right">Hi, {{ index_object.username }}</p>
+    <p align="right"><a href="{% url 'password_change' %}">Change Password</a></p>
+    <form action="{% url 'logout' %}" method="post">
+  {% csrf_token %}
+  <button type="submit" style="float: right;">Log Out</button>
+</form>
 {% if index_object.msg %}
     <p>{{ index_object.msg }}</p>
 {% endif %}
-{% if index_object.logged_in %}
-    <p align="right">Logged in as {{ index_object.username }}</p>
     <h2>Your Books</h2>
     {% if index_object.books %}
         <ul>

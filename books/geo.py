@@ -19,7 +19,7 @@ def find_location_by_name(location_name) -> Location | None:
     geolocator = Nominatim(user_agent=user_agent)
 
     try:
-        location = geolocator.geocode(location_name)
+        location = geolocator.geocode(location_name, language="en", addressdetails=True)
 
         if location:
             print(f"Address: {location.address}")
@@ -32,6 +32,23 @@ def find_location_by_name(location_name) -> Location | None:
 
     except Exception as e:
         print(f"An error occurred: {e}")
+        return None
+
+
+def get_town_and_country_str(location: Location) -> str | None:
+    """Extract town and country from a geopy Location object."""
+    if not location.raw or "address" not in location.raw:
+        return None
+
+    address = location.raw["address"]
+    town = address.get("city") or address.get("town") or address.get("village") or ""
+    country = address.get("country", "")
+
+    if town and country:
+        return f"{town}, {country}"
+    elif country:
+        return country
+    else:
         return None
 
 
