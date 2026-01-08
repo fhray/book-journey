@@ -3,4 +3,5 @@
   {% csrf_token %}
   {{ form }}
   <button type="submit">Log In</button>
+  <p><a href="{% url 'password_reset' %}">Password Reset</a></p>
 </form>
