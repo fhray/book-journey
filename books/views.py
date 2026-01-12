@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.views import View, generic
+from django.views import generic
 
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
@@ -226,9 +226,28 @@ def unfollow(request, pk):
         if book.user_is_reader(user):
             book.remove_reader(user)
             print(f"User {user.username} unfollowed book {book.title} (ID: {book.id})")
-        elif book.user_is_owner(user):
-            book.remove_owner(user)
-            print(f"User {user.username} removed themselves as owner of book {book.codename}")
         return redirect("/books/")  # Redirect to index after unfollowing
 
     return redirect(f"books/{pk}")
+
+
+def delete_book(request, pk):
+    user = request.user
+    if user.is_anonymous:
+        return redirect("books/please_login.html")
+    try:
+        book = Book.objects.get(pk=pk)
+    except Book.DoesNotExist:
+        return redirect("/books/")
+
+    if request.method == "POST":
+        if book.user_is_owner(user) or user.is_superuser:
+            book.remove_owner()
+            print(f"User {user.username} removed themselves as owner of book {book.codename}")
+            if book.delete():
+                print(f"Book {book.title} (ID: {book.id}) deleted by user {user.username}")
+            else:
+                print(f"Book {book.title} (ID: {book.id}) could not be deleted because it has readers.")
+        return redirect("/books/")  # Redirect to index after deletion
+
+    return redirect("books/")

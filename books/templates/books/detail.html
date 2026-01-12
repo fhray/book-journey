@@ -16,13 +16,13 @@
 <form action="/books/{{ book.id }}/checkin" method="get">
         <input type="submit" value="Check-in at a new location" />
     </form>
-{% if is_reader %}
-<form action="/books/{{ book.id }}/unfollow" method="post">
+<form action="/books/{{ book.id }}/unfollow/" method="post">
+    {% csrf_token %}
         <input type="submit" value="Unfollow this book" />
     </form>
-{% endif %}
 {% if is_owner %}
-<form action="/books/{{ book.id }}/delete" method="post">
+<form action="/books/{{ book.id }}/delete/" method="post">
+    {% csrf_token %}
         <input type="submit" value="Delete this book" />
     </form>
 {% endif %}

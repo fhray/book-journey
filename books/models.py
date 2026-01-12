@@ -48,6 +48,13 @@ class Book(models.Model):
         self.created_by = None
         self.save()
 
+    def delete(self) -> bool:
+        """Delete the book if it has no readers."""
+        if self.readers.count() > 0:
+            return False
+        super().delete()
+        return True
+
 
 class CheckIn(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="checkins")

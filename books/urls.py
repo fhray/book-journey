@@ -10,6 +10,7 @@ urlpatterns = [
     path("<int:pk>/", views.DetailView.as_view(), name="detail"),
     path("<int:pk>/checkin/", views.checkin_at_location, name="checkin"),
     path("<int:pk>/unfollow/", views.unfollow, name="unfollow"),
+    path("<int:pk>/delete/", views.delete_book, name="delete"),
     path("follow", views.follow, name="follow"),
     path("anonymous_checkin", views.anonymous_checkin, name="anonymous_checkin"),
 ]
