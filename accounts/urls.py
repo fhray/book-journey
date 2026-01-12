@@ -5,6 +5,7 @@ from django.urls import path, reverse_lazy
 
 from .views import SignUpView, UserLoginView
 
+app_name = "accounts"
 urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
     path("login/", UserLoginView.as_view(), name="login"),
@@ -12,5 +13,18 @@ urlpatterns = [
         "password_change/",
         auth_views.PasswordChangeView.as_view(success_url=reverse_lazy("books:index")),
         name="password_change",
+    ),
+    path(
+        "password_reset/",
+        auth_views.PasswordResetView.as_view(
+            template_name="accounts/password_reset.html",
+            success_url=reverse_lazy("accounts:password_reset_done"),
+        ),
+        name="password_reset",
+    ),
+    path(
+        "password_reset/done/",
+        auth_views.PasswordResetDoneView.as_view(template_name="accounts/password_reset_done.html"),
+        name="password_reset_done",
     ),
 ]

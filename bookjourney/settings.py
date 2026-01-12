@@ -134,3 +134,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LOGIN_REDIRECT_URL = "/books/"  # where user is redirected after successful login
 LOGOUT_REDIRECT_URL = "/accounts/login/"  # where user is redirected after logout
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
