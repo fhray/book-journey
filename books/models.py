@@ -55,6 +55,25 @@ class Book(models.Model):
         super().delete()
         return True
 
+    @property
+    def number_of_followers(self) -> int:
+        """Return the number of readers following the book."""
+        if self.created_by is None:
+            return self.readers.count()
+        return self.readers.count() + 1  # Including the owner
+
+    @property
+    def total_checkins(self) -> int:
+        """Return the total number of check-ins for the book."""
+        return self.checkins.count()
+
+    @property
+    def list_of_readers(self):
+        """Return a list of usernames of all readers and the owner (if any)."""
+        return list(self.readers.values_list("username", flat=True))
+
+    list_of_readers.fget.short_description = "Readers"
+
 
 class CheckIn(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="checkins")
