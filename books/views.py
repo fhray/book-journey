@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.views import generic
+from django.views import View, generic
 
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
@@ -45,6 +45,14 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         if user.is_superuser:
             return Book.objects.all()
         return Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        book = self.get_object()
+        user = self.request.user
+        context["is_owner"] = book.user_is_owner(user)
+        context["is_reader"] = book.user_is_reader(user)
+        return context
 
 
 def new_book(request):
@@ -203,3 +211,24 @@ def anonymous_checkin(request):
     else:
         form = GetBookForm()
     return render(request, "books/anonymous_checkin.html", {"form": form})
+
+
+def unfollow(request, pk):
+    user = request.user
+    if user.is_anonymous:
+        return redirect("books/please_login.html")
+    try:
+        book = Book.objects.get(pk=pk)
+    except Book.DoesNotExist:
+        return redirect("/books/")
+
+    if request.method == "POST":
+        if book.user_is_reader(user):
+            book.remove_reader(user)
+            print(f"User {user.username} unfollowed book {book.title} (ID: {book.id})")
+        elif book.user_is_owner(user):
+            book.remove_owner(user)
+            print(f"User {user.username} removed themselves as owner of book {book.codename}")
+        return redirect("/books/")  # Redirect to index after unfollowing
+
+    return redirect(f"books/{pk}")

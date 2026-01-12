@@ -1,5 +1,11 @@
 <fieldset>
     <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
+    {% if is_owner %}
+        <h4>You are the owner of this book.</h4>
+    {% endif %}
+    {% if is_reader %}
+        <h4>You are a reader of this book.</h4>
+    {% endif %}
     <h3>Check-ins:</h3>
     <ul>
     {% for checkin in book.checkins.all %}
@@ -10,6 +16,16 @@
 <form action="/books/{{ book.id }}/checkin" method="get">
         <input type="submit" value="Check-in at a new location" />
     </form>
+{% if is_reader %}
+<form action="/books/{{ book.id }}/unfollow" method="post">
+        <input type="submit" value="Unfollow this book" />
+    </form>
+{% endif %}
+{% if is_owner %}
+<form action="/books/{{ book.id }}/delete" method="post">
+        <input type="submit" value="Delete this book" />
+    </form>
+{% endif %}
 <form action="/books" method="get">
     <input type="submit" value="Back" />
 </form>

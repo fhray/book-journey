@@ -18,15 +18,35 @@ class Book(models.Model):
     def __str__(self):
         return f"{self.title} ({self.author})"
 
+    def user_is_owner(self, user) -> bool:
+        """Check if a given user is the creator/owner of the book."""
+        if user.is_anonymous:
+            return False
+        return self.created_by == user
+
+    def user_is_reader(self, user) -> bool:
+        """Check if a given user is a reader of the book."""
+        if user.is_anonymous:
+            return False
+        return self.readers.filter(id=user.id).exists()
+
     def user_is_reader_or_owner(self, user) -> bool:
         """Check if a given user is either the creator/owner of the book or a reader."""
         if user.is_anonymous:
             return False
-        if self.created_by == user:
-            return True
-        if self.readers.filter(id=user.id).exists():
-            return True
-        return False
+        return self.user_is_owner(user) or self.user_is_reader(user)
+
+    def remove_reader(self, user) -> None:
+        """Remove a given user from the readers of the book."""
+        if user.is_anonymous:
+            return
+        self.readers.remove(user)
+        self.save()
+
+    def remove_owner(self) -> None:
+        """Remove the owner of the book (set to None)."""
+        self.created_by = None
+        self.save()
 
 
 class CheckIn(models.Model):
