@@ -52,6 +52,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         user = self.request.user
         context["is_owner"] = book.user_is_owner(user)
         context["is_reader"] = book.user_is_reader(user)
+        context["owner"] = book.get_owner_username() or "Unknown"
         return context
 
 

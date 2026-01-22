@@ -55,6 +55,12 @@ class Book(models.Model):
         super().delete()
         return True
 
+    def get_owner_username(self):
+        """Return the username of the owner, or None if there is no owner."""
+        if self.created_by is None:
+            return None
+        return self.created_by.username
+
     @property
     def number_of_followers(self) -> int:
         """Return the number of readers following the book."""
