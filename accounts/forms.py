@@ -20,3 +20,10 @@ class CustomUserCreationForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+    def clean(self):
+        cleaned_data = super().clean()
+        email = cleaned_data.get("email")
+        if email and User.objects.filter(email=email).exists():
+            self.add_error("email", "A user with that email already exists.")
+        return cleaned_data
