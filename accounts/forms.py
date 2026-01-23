@@ -1,9 +1,11 @@
 from django import forms
+from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
+
+User = get_user_model()
 
 
-class UserCreationForm(UserCreationForm):
+class CustomUserCreationForm(UserCreationForm):
     """Extended UserCreationForm to include mandatory email field."""
 
     email = forms.EmailField(required=True, label="Email")
@@ -18,3 +20,10 @@ class UserCreationForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+    def clean(self):
+        cleaned_data = super().clean()
+        email = cleaned_data.get("email")
+        if email and User.objects.filter(email=email).exists():
+            self.add_error("email", "A user with that email already exists.")
+        return cleaned_data

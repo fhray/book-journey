@@ -2,10 +2,12 @@
     <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
     {% if is_owner %}
         <h4>You are the owner of this book.</h4>
+        <h4>The codename of the book is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it can check it in!</h4>
     {% endif %}
     {% if is_reader %}
         <h4>You are a reader of this book.</h4>
         <p> The owner of the book is {{ owner }} from Y</p>
+        <p> The book's codename is <b>{{ book.codename }}</b>.</p>
     {% endif %}
     <h3>Check-ins:</h3>
     <ul>

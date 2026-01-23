@@ -136,3 +136,5 @@ LOGIN_REDIRECT_URL = "/books/"  # where user is redirected after successful logi
 LOGOUT_REDIRECT_URL = "/accounts/login/"  # where user is redirected after logout
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+AUTH_USER_MODEL = "accounts.User"
