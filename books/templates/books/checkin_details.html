@@ -5,7 +5,8 @@
     <h3>Would you like to update its location?</h2>
     {% else %}
     <h2>This book has not been checked in anywhere yet.</h3>
-    <h3>Would you like to create the first check-in?</h2>
+    <h2>The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it can check it in!</h2>
+    <h3>Would you like to create the first check-in now?</h2>
     {% endif %}
     <form action="" method="post">
         {% csrf_token %}
