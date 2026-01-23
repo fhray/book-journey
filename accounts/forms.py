@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
+from django_countries.fields import CountryField
 
 User = get_user_model()
 
@@ -9,6 +10,7 @@ class CustomUserCreationForm(UserCreationForm):
     """Extended UserCreationForm to include mandatory email field."""
 
     email = forms.EmailField(required=True, label="Email")
+    home_country = CountryField(blank_label="Select Country").formfield(required=False, label="Home Country")
 
     class Meta:
         model = User
@@ -17,6 +19,7 @@ class CustomUserCreationForm(UserCreationForm):
     def save(self, commit=True):
         user = super(UserCreationForm, self).save(commit=False)
         user.email = self.cleaned_data["email"]
+        user.home_country = self.cleaned_data.get("home_country")
         if commit:
             user.save()
         return user
