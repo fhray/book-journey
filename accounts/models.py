@@ -12,3 +12,16 @@ class User(AbstractUser):
         help_text=_("Required. 50 characters or fewer. Letters, digits and @/./+/-/_ only."),
     )
     home_country = CountryField()
+
+    def __str__(self):
+        return self.username
+
+    @property
+    def number_of_books_created(self) -> int:
+        """Return the number of books created by the user."""
+        return self.created_by.count()
+
+    @property
+    def number_of_books_reading(self) -> int:
+        """Return the number of books the user is reading."""
+        return self.readers.count()

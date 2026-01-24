@@ -10,7 +10,7 @@ class CustomUserCreationForm(UserCreationForm):
     """Extended UserCreationForm to include mandatory email field."""
 
     email = forms.EmailField(required=True, label="Email")
-    home_country = CountryField(blank_label="Select Country").formfield(required=False, label="Home Country")
+    home_country = CountryField(blank_label="Select Country").formfield(required=True, label="Home Country")
 
     class Meta:
         model = User
