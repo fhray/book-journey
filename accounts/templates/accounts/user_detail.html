@@ -1,0 +1,9 @@
+<h2>User: {{ user.username }}</h2>
+
+<p align="left"><a href="{% url 'password_change' %}">Change Password</a></p>
+<form action="{% url 'logout' %}" method="post"></form>
+<p align="left">Home country: {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"></p>
+
+    {% csrf_token %}
+    <form action="/accounts/delete" method="post">
+        <input type="submit" value="Delete my account" />
