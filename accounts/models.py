@@ -25,3 +25,7 @@ class User(AbstractUser):
     def number_of_books_reading(self) -> int:
         """Return the number of books the user is reading."""
         return self.readers.count()
+
+    # def number_of_checkins(self) -> int:
+    #     """Return the number of check-ins made by the user."""
+    #     return self.checkins.count()
