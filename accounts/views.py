@@ -4,7 +4,7 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views import generic
 
-from .forms import CustomUserCreationForm
+from .forms import AboutMeForm, CustomUserCreationForm
 from .models import User
 
 
@@ -29,14 +29,29 @@ class PasswordResetDoneView(generic.TemplateView):
 class MyAccountView(generic.TemplateView):
     template_name = "accounts/my_account.html"
 
+    def dispatch(self, request, *args, **kwargs):  # redirect to login if not authenticated
+        if request.user.is_anonymous:
+            return redirect("accounts:login")
+        return super().dispatch(request, *args, **kwargs)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         user = self.request.user
-        if user.is_anonymous:
-            return redirect("accounts:login")
         context["user"] = user
         context["home_country_flag_path"] = user.home_country.flag if user.home_country else None
+        context["form"] = AboutMeForm(instance=user)
         return context
+
+    def post(self, request, *args, **kwargs):
+        form = AboutMeForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect("accounts:my_account")  # PRG pattern
+
+        # If invalid, re-render page with errors
+        context = self.get_context_data()
+        context["form"] = form
+        return self.render_to_response(context)
 
 
 class UserDetailView(generic.DetailView, LoginRequiredMixin):

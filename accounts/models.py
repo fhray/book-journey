@@ -12,6 +12,7 @@ class User(AbstractUser):
         help_text=_("Required. 50 characters or fewer. Letters, digits and @/./+/-/_ only."),
     )
     home_country = CountryField()
+    about_me = models.TextField(blank=True, null=True)
 
     def __str__(self):
         return self.username
