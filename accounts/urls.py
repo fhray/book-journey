@@ -1,9 +1,7 @@
-from django.conf import settings
 from django.contrib.auth import views as auth_views
-from django.shortcuts import redirect
 from django.urls import path, reverse_lazy
 
-from .views import SignUpView, UserLoginView
+from .views import MyAccountView, SignUpView, UserDetailView, UserLoginView
 
 app_name = "accounts"
 urlpatterns = [
@@ -27,4 +25,6 @@ urlpatterns = [
         auth_views.PasswordResetDoneView.as_view(template_name="accounts/password_reset_done.html"),
         name="password_reset_done",
     ),
+    path("my_account/", MyAccountView.as_view(), name="my_account"),
+    path("user/<str:username>/", UserDetailView.as_view(), name="user_detail"),
 ]

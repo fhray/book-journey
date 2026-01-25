@@ -61,6 +61,12 @@ class Book(models.Model):
             return None
         return self.created_by.username
 
+    def get_owner_country_flag(self):
+        """Return the country flag of the owner, or None if there is no owner or no country set."""
+        if self.created_by is None or self.created_by.home_country is None:
+            return None
+        return self.created_by.home_country.flag
+
     @property
     def number_of_followers(self) -> int:
         """Return the number of readers following the book."""

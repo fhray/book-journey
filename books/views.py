@@ -53,6 +53,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context["is_owner"] = book.user_is_owner(user)
         context["is_reader"] = book.user_is_reader(user)
         context["owner"] = book.get_owner_username() or "Unknown"
+        context["owner_flag_path"] = book.get_owner_country_flag() or ""
         return context
 
 

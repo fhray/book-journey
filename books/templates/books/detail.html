@@ -6,7 +6,7 @@
     {% endif %}
     {% if is_reader %}
         <h4>You are a reader of this book.</h4>
-        <p> The owner of the book is {{ owner }} from Y</p>
+        <p> The owner of the book is <b>{{ owner }}</b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15"></p>
         <p> The book's codename is <b>{{ book.codename }}</b>.</p>
     {% endif %}
     <h3>Check-ins:</h3>

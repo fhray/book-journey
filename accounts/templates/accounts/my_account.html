@@ -1,0 +1,35 @@
+<h2>My Username: {{ user.username }}</h2>
+
+<p align="left"><a href="{% url 'password_change' %}">Change Password</a></p>
+<form action="{% url 'logout' %}" method="post"></form>
+<p align="left">Home country: {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
+<form method="post">
+    {% csrf_token %}
+
+    <label for="{{ form.about_me.id_for_label }}">
+        About me:
+    </label><br>
+
+    {{ form.about_me }}
+
+    {% if form.about_me.errors %}
+        <div class="error">
+            {{ form.about_me.errors }}
+        </div>
+    {% endif %}
+
+    <br>
+    <button type="submit">Save changes</button>
+</form>
+
+Books created: {{ user.number_of_books_created }} <br/>
+Books read: {{ user.number_of_books_reading }}
+</p>
+
+    {% csrf_token %}
+    <form action="/accounts/delete" method="post">
+        <input type="submit" value="Delete my account" />
+    </form>
+    <form action="/books" method="get">
+        <input type="submit" value="Back" />
+    </form>
