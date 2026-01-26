@@ -1,6 +1,9 @@
+{% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Bookjourney Home{% endblock %}
 
+{% block content %}
 {% if index_object.logged_in %}
     <p align="right">Hi, {{ index_object.username }}</p>
     <p align="right"><a href="{% url 'accounts:my_account' %}">Manage Account</a></p>
@@ -32,6 +35,8 @@
     </form>
 {% else %}
     <h2>Welcome to Book Journey!</h2>
-    <p><a href="/accounts/login/">Log in</a> to start tracking your books' journeys, or <a href="/accounts/signup/">sign up</a> for an account!</p>
-    <p>Found a book on its journey? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>
+    <p>Found a travelling book? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>
+    <p>Or <a href="/accounts/signup/">sign up</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+    
 {% endif %}
+{% endblock %}

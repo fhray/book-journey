@@ -62,7 +62,7 @@ ROOT_URLCONF = "bookjourney.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        # "DIRS": [BASE_DIR / "templates"],  # for login/registration pages
+        "DIRS": [BASE_DIR / "templates"],  # for base.html
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [

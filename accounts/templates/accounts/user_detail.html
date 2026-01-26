@@ -1,3 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}User Detail{% endblock %}
+
+{% block content %}
 <h2>User: {{ user.username }}</h2>
 
 <form action="{% url 'logout' %}" method="post"></form>
@@ -11,3 +15,4 @@ Books read: {{ user.number_of_books_reading }}
     <form action="/books" method="get">
         <input type="submit" value="Back" />
     </form>
+{% endblock %}
