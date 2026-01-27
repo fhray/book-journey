@@ -4,35 +4,64 @@
 {% block title %}Bookjourney Home{% endblock %}
 
 {% block content %}
-{% if index_object.logged_in %}
+<!-- {% if index_object.logged_in %}
     <p align="right">Hi, {{ index_object.username }}</p>
     <p align="right"><a href="{% url 'accounts:my_account' %}">Manage Account</a></p>
     <form action="{% url 'logout' %}" method="post">
   {% csrf_token %}
   <button type="submit" style="float: right;">Log Out</button>
-</form>
+</form> -->
 {% if index_object.msg %}
     <p>{{ index_object.msg }}</p>
 {% endif %}
     <h2>Your Books</h2>
     {% if index_object.books %}
-        <ul>
+        <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Current Location</th>
+                <th>Last Checked In</th>
+                <th>Total Check-ins</th>
+            </tr>
+        </thead>
+        <tbody>
         {% for book in index_object.books %}
-            <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
+            <tr>
+                <td><a href="/books/{{ book.id }}/">{{ book.title }}</a></td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.current_location }}</td>
+                <td>{{ book.latest_checkin_date }}</td>
+                <td>{{ book.total_checkins }}</td>
+            </tr>
         {% endfor %}
-        </ul>
+        </tbody>
+        </table>
     {% else %}
         <p>You don't have any books yet. Add your first or follow one!</p>
     {% endif %}
-    <form action="/books/new" method="get">
-        <input type="submit" value="Add a New Book" />
-    </form>
-    <form action="/books/checkin" method="get">
-        <input type="submit" value="Check in a book" />
-    </form>
-    <form action="/books/follow" method="get">
-        <input type="submit" value="Follow a book on its journey" />
-    </form>
+    <table>
+        <thead>
+            <th><form action="/books/new" method="get">
+                    <input type="submit" value="Add a New Book" />
+                </form>
+            </th>
+            <th>
+                <form action="/books/checkin" method="get">
+                    <input type="submit" value="Check in a book" />
+                </form>
+            </th>
+            <th>
+                <form action="/books/follow" method="get">
+                    <input type="submit" value="Follow a book on its journey" />
+                </form>
+            </th>
+        </thead>
+    </table>
+    
+    
+    
 {% else %}
     <h2>Welcome to Book Journey!</h2>
     <p>Found a travelling book? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>

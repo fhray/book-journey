@@ -68,6 +68,20 @@ class Book(models.Model):
         return self.created_by.home_country.flag
 
     @property
+    def current_location(self) -> str:
+        latest_checkin = self.checkins.order_by("-checkin_time").first()
+        if not latest_checkin:
+            return "-"
+        return latest_checkin.location_name
+
+    @property
+    def latest_checkin_date(self, format="%d.%m.%Y") -> str:
+        latest_checkin = self.checkins.order_by("-checkin_time").first()
+        if not latest_checkin:
+            return "-"
+        return latest_checkin.checkin_date.strftime(format)
+
+    @property
     def number_of_followers(self) -> int:
         """Return the number of readers following the book."""
         if self.created_by is None:
@@ -97,5 +111,6 @@ class CheckIn(models.Model):
     def __str__(self):
         return f"Check-in of {self.book.codename} at {self.location_name} on {self.checkin_time}"
 
+    @property
     def checkin_date(self):
         return self.checkin_time.date()
