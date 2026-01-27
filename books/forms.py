@@ -10,7 +10,7 @@ class BookForm(forms.Form):
 
 
 class CheckInForm(forms.Form):
-    location_name = forms.CharField(label="Location (Town, Country)", max_length=200)
+    location_name = forms.CharField(label="Location (Town, (State), Country)", max_length=200)
     notes = forms.CharField(label="Add a note! (optional)", widget=forms.Textarea, required=False)
     checkin_time_now = forms.BooleanField(label="Check in today?", required=False, initial=True)
     years = [year for year in range(timezone.now().year - 50, timezone.now().year + 1)]

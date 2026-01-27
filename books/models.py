@@ -98,6 +98,13 @@ class Book(models.Model):
         """Return a list of usernames of all readers and the owner (if any)."""
         return list(self.readers.values_list("username", flat=True))
 
+    @property
+    def owner_username(self):
+        """Return the username of the owner, or 'No Owner' if there is none."""
+        if self.created_by is None:
+            return "-"
+        return self.created_by.username
+
     list_of_readers.fget.short_description = "Readers"
 
 
