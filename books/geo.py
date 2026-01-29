@@ -31,7 +31,7 @@ def find_location_by_name(location_name) -> Location | None:
             return None
 
     except Exception as e:
-        print(f"An error occurred: {e}")
+        print(f"A Geopy error occurred: {e}")
         return None
 
 
@@ -54,7 +54,7 @@ def get_town_and_country_str(location: Location) -> str | None:
 
 # Example usage
 if __name__ == "__main__":
-    location_name = "Stuttgart"
+    location_name = "Hope, Canada"
     lat, lon = find_location_by_name(location_name)
     if lat and lon:
         print(f"\nCoordinates of {location_name}: ({lat}, {lon})")
