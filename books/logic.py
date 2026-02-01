@@ -4,6 +4,8 @@ from django.contrib.gis.geos import Point
 from django.utils import timezone
 from geopy import Location
 
+from accounts.models import User
+
 from .geo import get_town_and_country_str
 from .models import Book, CheckIn
 
@@ -58,12 +60,12 @@ def create_random_codename() -> str:
     return codeword
 
 
-def create_new_checkin(book: Book, location: Location, notes: str, time: timezone.datetime) -> CheckIn:
+def create_checkin_by_user(book: Book, location: Location, notes: str, time: timezone.datetime, user: User) -> CheckIn:
     """Create and return a new CheckIn instance."""
 
     location_point = Point(location.longitude, location.latitude)  # Note: Point takes (longitude, latitude)
     location_name = get_town_and_country_str(location) or location.address
-    checkin = CheckIn(book=book, location=location_point, location_name=location_name, notes=notes, checkin_time=time)
+    checkin = CheckIn(book=book, location=location_point, location_name=location_name, notes=notes, checkin_time=time, by_user=user)
     checkin.save()
     return checkin
 

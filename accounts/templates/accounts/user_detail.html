@@ -8,9 +8,9 @@
 <p align="left">Home country: {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
 About me: {{ user.about_me }} <br/><br/>
 Books created: {{ user.number_of_books_created }} <br/>
-Books read: {{ user.number_of_books_reading }}
+Books read: {{ user.number_of_books_reading }} <br/>
+Total check-ins made: {{ user.number_of_checkins }}
 </p>
-
     {% csrf_token %}
     <form action="/books" method="get">
         <input type="submit" value="Back" />

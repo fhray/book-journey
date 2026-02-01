@@ -27,6 +27,14 @@ class User(AbstractUser):
         """Return the number of books the user is reading."""
         return self.readers.count()
 
-    # def number_of_checkins(self) -> int:
-    #     """Return the number of check-ins made by the user."""
-    #     return self.checkins.count()
+    @property
+    def number_of_checkins(self) -> int:
+        """Return the number of check-ins made by the user."""
+        return self.checkins.count()
+
+    @property
+    def get_country_flag(self):
+        """Return the country flag URL of the user's home country, or None if not set."""
+        if not self.home_country:
+            return None
+        return self.home_country.flag

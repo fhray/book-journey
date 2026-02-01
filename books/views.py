@@ -7,7 +7,7 @@ from django.views import generic
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
 from .geo import find_location_by_name
-from .logic import add_reader_to_book, create_new_book, create_new_checkin, get_last_known_location_str, set_book_owner
+from .logic import add_reader_to_book, create_checkin_by_user, create_new_book, get_last_known_location_str, set_book_owner
 from .models import Book
 
 
@@ -133,9 +133,9 @@ def checkin_at_location(request, pk):
                             second=0,
                         )
                     )
-            checkin = create_new_checkin(book, location, notes, checkin_time)
-            print(f"Check-in created: {checkin}")
             user = request.user
+            checkin = create_checkin_by_user(book, location, notes, checkin_time, user)
+            print(f"Check-in created: {checkin}")
             if not book.user_is_reader_or_owner(user):
                 add_reader_to_book(book, user)
             return redirect(f"/books/{book.id}")  # Redirect after successful POST
@@ -207,7 +207,7 @@ def anonymous_checkin(request):
 
                 checkin_time = timezone.now()
                 notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
-                checkin = create_new_checkin(book, location, notes=notes, time=checkin_time)
+                checkin = create_checkin_by_user(book, location, notes=notes, time=checkin_time, user=None)
                 print(f"Anonymous check-in created: {checkin}")
                 return render(request, "books/anonymous_checkin.html", {"success": True})
 
