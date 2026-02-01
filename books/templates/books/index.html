@@ -1,37 +1,76 @@
+{% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Bookjourney Home{% endblock %}
 
-{% if index_object.logged_in %}
-    <p align="right">Hi, {{ index_object.username }}</p>
+{% block content %}
+ 
+    <!-- <p align="right">Hi, {{ index_object.username }}</p>
     <p align="right"><a href="{% url 'accounts:my_account' %}">Manage Account</a></p>
     <form action="{% url 'logout' %}" method="post">
   {% csrf_token %}
   <button type="submit" style="float: right;">Log Out</button>
-</form>
+</form>  -->
+{% if index_object.logged_in %}
 {% if index_object.msg %}
     <p>{{ index_object.msg }}</p>
 {% endif %}
     <h2>Your Books</h2>
     {% if index_object.books %}
-        <ul>
+        <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Current Location</th>
+                <th>Last Checked In</th>
+                <th>Total Check-ins</th>
+                <th>Owner</th>
+            </tr>
+        </thead>
+        <tbody>
         {% for book in index_object.books %}
-            <li><a href="/books/{{ book.id }}/">{{ book }}</a></li>
+            <tr>
+                <td><a href="/books/{{ book.id }}/">{{ book.title }}</a></td>
+                <td>{{ book.author }}</td>
+                <td>{{ book.current_location }}</td>
+                <td>{{ book.latest_checkin_date }}</td>
+                <td>{{ book.total_checkins }}</td>
+                <td> {% if book.owner_username != index_object.username %}<a href="/accounts/user/{{ book.owner_username }}/">{{ book.owner_username }}</a>{% else %} Me {% endif %}</td>
+            </tr>
         {% endfor %}
-        </ul>
+        </tbody>
+        </table>
     {% else %}
         <p>You don't have any books yet. Add your first or follow one!</p>
     {% endif %}
-    <form action="/books/new" method="get">
-        <input type="submit" value="Add a New Book" />
-    </form>
-    <form action="/books/checkin" method="get">
-        <input type="submit" value="Check in a book" />
-    </form>
-    <form action="/books/follow" method="get">
-        <input type="submit" value="Follow a book on its journey" />
-    </form>
+    <table>
+        <thead>
+            <th><form action="/books/new" method="get">
+                    <input type="submit" value="Add a New Book" />
+                </form>
+            </th>
+            <th>
+                <form action="/books/checkin" method="get">
+                    <input type="submit" value="Check in a book" />
+                </form>
+            </th>
+            <th>
+                <form action="/books/follow" method="get">
+                    <input type="submit" value="Follow a book on its journey" />
+                </form>
+            </th>
+        </thead>
+    </table>
+    
+    
+    
 {% else %}
     <h2>Welcome to Book Journey!</h2>
-    <p><a href="/accounts/login/">Log in</a> to start tracking your books' journeys, or <a href="/accounts/signup/">sign up</a> for an account!</p>
-    <p>Found a book on its journey? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>
+    <p>This site lets you follow the books that you donated or left at book exchanges around the world! <br>
+    <a href="/books/about/">How it works.</a><br>
+    Found a travelling book? <a href="/books/anonymous_checkin">Update its current location </a> in less than a minute (no registration needed)!</p>
+    <p>Or <a href="/accounts/signup/">create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+    
 {% endif %}
+{% endblock %}

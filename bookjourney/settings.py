@@ -45,6 +45,8 @@ INSTALLED_APPS = [
     "django.contrib.gis",
     "django_countries",
     "books",
+    "crispy_forms",
+    "crispy_bootstrap4",
 ]
 
 MIDDLEWARE = [
@@ -62,7 +64,7 @@ ROOT_URLCONF = "bookjourney.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        # "DIRS": [BASE_DIR / "templates"],  # for login/registration pages
+        "DIRS": [BASE_DIR / "templates"],  # for base.html
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -139,3 +141,6 @@ LOGOUT_REDIRECT_URL = "/accounts/login/"  # where user is redirected after logou
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 AUTH_USER_MODEL = "accounts.User"
+
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap4"
+CRISPY_TEMPLATE_PACK = "bootstrap4"

@@ -1,7 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Log In{% endblock %}
+
+{% block content %}
 <h2>Log in to your Bookjourney account</h2>
 <form method="post">
   {% csrf_token %}
-  {{ form }}
+  {{ form|crispy }}
   <button type="submit">Log In</button>
   <p><a href="{% url 'accounts:signup' %}">Create an account</a> - <a href="{% url 'accounts:password_reset' %}">Forgot password?</a> </p>
 </form>
+{% endblock %}

@@ -10,11 +10,15 @@ class BookForm(forms.Form):
 
 
 class CheckInForm(forms.Form):
-    location_name = forms.CharField(label="Location (Town, Country)", max_length=200)
+    location_name = forms.CharField(label="Location (Town, (State), Country)", max_length=200)
     notes = forms.CharField(label="Add a note! (optional)", widget=forms.Textarea, required=False)
     checkin_time_now = forms.BooleanField(label="Check in today?", required=False, initial=True)
-    years = [year for year in range(timezone.now().year - 50, timezone.now().year + 1)]
-    checkin_manual_date = forms.DateField(widget=forms.SelectDateWidget(years=years), label="Set manual check-in date", required=False)
+    years = [year for year in range(timezone.now().year - 20, timezone.now().year + 1)]
+    checkin_manual_date = forms.DateField(widget=forms.DateInput(attrs={"type": "date"}), label="Set manual check-in date", required=False)
+
+    def __init__(self, *args, **kwargs):
+        super(CheckInForm, self).__init__(*args, **kwargs)
+        # self.fields["checkin_manual_date"].disabled = True
 
     def clean(self):
         cleaned_data = super().clean()
@@ -35,7 +39,7 @@ class CheckInForm(forms.Form):
 
 
 class GetBookForm(forms.Form):
-    codename = forms.CharField(label="Codename of book", max_length=50)
+    codename = forms.CharField(label="Please provide the codename that is noted in the book", max_length=50)
     step = forms.CharField(widget=forms.HiddenInput(), initial="get_book")
 
 

@@ -1,8 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Book Detail{% endblock %}
+
+{% block content %}
 <fieldset>
     <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
     {% if is_owner %}
         <h4>You are the owner of this book.</h4>
-        <h4>The codename of the book is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it can check it in!</h4>
+        <h4>The codename of the book is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</h4>
     {% endif %}
     {% if is_reader %}
         <h4>You are a reader of this book.</h4>
@@ -16,19 +20,30 @@
     {% endfor %}
     </ul>
 </fieldset>
-<form action="/books/{{ book.id }}/checkin" method="get">
+<table>
+    <th>
+    <form action="/books/{{ book.id }}/checkin" method="get">
         <input type="submit" value="Check-in at a new location" />
     </form>
+    </th>
+    <th>
 <form action="/books/{{ book.id }}/unfollow/" method="post">
     {% csrf_token %}
         <input type="submit" value="Unfollow this book" />
     </form>
+    </th>
 {% if is_owner %}
+<th>
 <form action="/books/{{ book.id }}/delete/" method="post">
     {% csrf_token %}
         <input type="submit" value="Delete this book" />
     </form>
+    </th>
 {% endif %}
+<th>
 <form action="/books" method="get">
     <input type="submit" value="Back" />
 </form>
+</th>
+</table>
+{% endblock %}
