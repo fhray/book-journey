@@ -4,13 +4,14 @@
 {% block title %}Bookjourney Home{% endblock %}
 
 {% block content %}
-<!-- {% if index_object.logged_in %}
-    <p align="right">Hi, {{ index_object.username }}</p>
+ 
+    <!-- <p align="right">Hi, {{ index_object.username }}</p>
     <p align="right"><a href="{% url 'accounts:my_account' %}">Manage Account</a></p>
     <form action="{% url 'logout' %}" method="post">
   {% csrf_token %}
   <button type="submit" style="float: right;">Log Out</button>
-</form> -->
+</form>  -->
+{% if index_object.logged_in %}
 {% if index_object.msg %}
     <p>{{ index_object.msg }}</p>
 {% endif %}
@@ -66,8 +67,10 @@
     
 {% else %}
     <h2>Welcome to Book Journey!</h2>
-    <p>Found a travelling book? Update its current location without registering <a href="/books/anonymous_checkin">here</a>!</p>
-    <p>Or <a href="/accounts/signup/">sign up</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+    <p>This site lets you follow the books that you donated or left at book exchanges around the world! <br>
+    <a href="/books/about/">How it works.</a><br>
+    Found a travelling book? <a href="/books/anonymous_checkin">Update its current location </a> in less than a minute (no registration needed)!</p>
+    <p>Or <a href="/accounts/signup/">create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
     
 {% endif %}
 {% endblock %}

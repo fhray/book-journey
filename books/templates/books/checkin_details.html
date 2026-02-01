@@ -1,25 +1,43 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %}Checkin Details{% endblock %}
 
 {% block content %}
 <fieldset>
-    <legend><h1>{{ book.title }} -- {{ book.author }}</h1></legend>
+    <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
     {% if latest_location %}
-    <h3>This books last known location is: {{ latest_location.location_name }}. Checked in on {{ latest_location.checkin_date }}.</h3>
-    <h3>Would you like to update its location?</h2>
+    <p>This books last known location is: <b>{{ latest_location.location_name }}</b>. Checked in on <b>{{ latest_location.checkin_date }}</b>.<br>
+    Would you like to update its location?</p>
     {% else %}
-    <h3>This book has not been checked in anywhere yet.</h3>
-    <h3>The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to update its location here!</h3>
-    <h3>Would you like to create the first check-in now?</h2>
+    <p>This book has not been checked in anywhere yet.<br>
+    The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to update its location here!<br>
+    Would you like to create the first check-in now?</p>
     {% endif %}
     <form action="" method="post">
         {% csrf_token %}
-        {{ form.as_p }}
+        {{ form|crispy }}
         <input type="submit" value="Check In">
-    </form>
-    <form action="/books" method="get">
-        <input type="submit" value="Go Back" />
+        <input type="button" onclick=location.href="{% url 'books:index' %}" value="Back">
     </form>
 </fieldset>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const checkbox = document.getElementById("id_checkin_time_now");
+    const dateSelects = document.getElementById("id_checkin_manual_date");
+
+    function toggleDateFields() {
+        dateSelects.disabled = checkbox.checked;
+    }
+
+    // Run on page load
+    toggleDateFields();
+
+    // Run when checkbox changes
+    checkbox.addEventListener("change", toggleDateFields);
+});
+</script>
+
 {% endblock %}
