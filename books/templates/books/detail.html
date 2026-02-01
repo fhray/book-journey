@@ -48,8 +48,8 @@
                 </h2>
                 <div id="panelsStayOpen-collapse{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
                 <div class="accordion-body">
-                    Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a>{% else %}Anonymous{% endif %}</b> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"><br>
-                    Notes: {{ checkin.notes|default:"-" }}
+                    Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"> {% else %}Anonymous{% endif %}</b> <br>
+                    Note: {{ checkin.notes|default:"-" }}
                 </div>
                 </div>
             </div>
