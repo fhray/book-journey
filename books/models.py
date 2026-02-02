@@ -114,6 +114,7 @@ class CheckIn(models.Model):
     notes = models.TextField(blank=True, null=True)
     location = gis_models.PointField(geography=True, null=True, blank=True)
     location_name = models.CharField(max_length=200)
+    by_user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="checkins", null=True)
 
     def __str__(self):
         return f"Check-in of {self.book.codename} at {self.location_name} on {self.checkin_time}"
