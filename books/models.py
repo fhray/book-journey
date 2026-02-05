@@ -2,6 +2,8 @@ from django.conf import settings
 from django.contrib.gis.db import models as gis_models
 from django.db import models
 
+from .geo import calculate_distance
+
 User = settings.AUTH_USER_MODEL
 
 
@@ -104,6 +106,24 @@ class Book(models.Model):
         if self.created_by is None:
             return "-"
         return self.created_by.username
+
+    @property
+    def distance_travelled_km(self) -> float:
+        """Calculate the total distance in km travelled by a book based on its check-ins history."""
+        checkins = self.checkins.order_by("checkin_time")
+        total_distance = 0.0
+
+        if checkins.count() < 2:
+            return total_distance
+
+        previous_checkin = None
+        for checkin in checkins:
+            if previous_checkin:
+                dist = calculate_distance(previous_checkin.location, checkin.location)
+                dist_in_km = dist.km
+                total_distance += dist_in_km
+            previous_checkin = checkin
+        return round(total_distance, 2)
 
     list_of_readers.fget.short_description = "Readers"
 

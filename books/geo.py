@@ -20,7 +20,7 @@ def find_location_by_name(location_name) -> Location | None:
     """
     # Initialize Nominatim API with a specific user_agent
     user_agent = os.getenv("GEOPY_USER_AGENT", "my_location_finder_app")
-    geolocator = Nominatim(user_agent=user_agent)
+    geolocator = Nominatim(user_agent=user_agent, timeout=10)
 
     try:
         location = geolocator.geocode(location_name, language="en", addressdetails=True)
@@ -64,7 +64,7 @@ def calculate_distance(point1: Point, point2: Point) -> Distance:
 if __name__ == "__main__":
     location_name_1 = "Dresden, Germany"
     location_1 = find_location_by_name(location_name_1)
-    location_name_2 = "Vancouver, BC, Canada"
+    location_name_2 = "Paris, France"
     location_2 = find_location_by_name(location_name_2)
     if not location_1:
         print(f"Could not find location for: {location_name_1}")
