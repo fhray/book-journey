@@ -17,6 +17,7 @@ class BookAdmin(admin.ModelAdmin):
         "number_of_followers",
         "total_checkins",
         "list_of_readers",
+        "distance_travelled_km",
     ]
 
 
