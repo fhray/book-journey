@@ -257,11 +257,14 @@ def delete_book(request, pk):
 
 
 def view_all_books(request):
-    # user = request.user
-    # if user.is_anonymous or not user.is_superuser:
-    #     return redirect("books/please_login.html")
     all_books = Book.objects.all()
     all_current_locations = [book.current_location.location for book in all_books if book.current_location is not None]
-    for location in all_current_locations:
-        print(location)
-    return render(request, "books/view_all_books.html", {"locations": all_current_locations})
+    context_data = [
+        {
+            "lon": location.x,
+            "lat": location.y,
+        }
+        for location in all_current_locations
+    ]
+    print("Context data for map:", context_data)
+    return render(request, "books/view_all_books.html", {"locations": context_data})
