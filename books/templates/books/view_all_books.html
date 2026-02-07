@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+<!-- {% load static %} -->
+
+{% block title %}All books{% endblock %}
+
+{% block content %}
+<h2>All Books</h2>
+<ul>
+  {% for location in locations %}
+    <li>{{ location.x }}, {{ location.y }}</li>
+  {% endfor %}
+</ul>
+<!-- <div id="map" style="height: 400px;"></div>
+<script type="text/javascript" src="{% static 'js/view_all_books.js' %}"></script> -->
+{% endblock %}
