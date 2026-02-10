@@ -5,7 +5,9 @@
 
 {% block content %}
 <h2>All Books</h2>
-<div id="map" style="height: 400px;"></div>
+
+<div id="map" style="height:75vh; margin-bottom: 10px;"></div>
+<button type="button" onclick="toggleMapStyle()">Switch globe/map view</button>
 
 {{ locations|json_script:"markers-data" }}
 <script type="text/javascript" src="{% static 'js/view_all_books.js' %}"></script>
