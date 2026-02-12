@@ -15,9 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
   markers.forEach(m => {
     new maplibregl.Marker({color: "#000000"})
       .setLngLat([m.lon, m.lat])
-      .setPopup(
-        new maplibregl.Popup().setText("Hi")
-      )
+      // .setPopup(
+      //   new maplibregl.Popup().setText("Hi")
+      // )
       .addTo(map);
   });
 });
