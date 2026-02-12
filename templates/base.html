@@ -29,10 +29,6 @@
             Hi, <strong><a href="{% url 'accounts:my_account' %}">{{ user.username }}</a></strong>
           </li>
 
-          <!-- <li class="nav-item">
-            <a class="nav-link" href="{% url 'accounts:my_account' %}">Manage account</a>
-          </li> -->
-
           <li class="nav-item">
             <form method="post" action="{% url 'logout' %}">
               {% csrf_token %}
@@ -48,6 +44,7 @@
         {% endif %}
       </ul>
     </div>
+  </div>
   </div>
 </nav>
 
