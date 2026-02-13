@@ -56,15 +56,36 @@ def get_town_and_country_str(location: Location) -> str | None:
         return None
 
 
+# Postgis saves Points as (lon, lat) but geopy uses (alt, lon).
 def calculate_distance(point1: Point, point2: Point) -> Distance:
-    return Distance(m=distance(point1, point2).meters)
+    geopy_point1 = point_to_latlon(point1)
+    geopy_point2 = point_to_latlon(point2)
+    return Distance(m=distance(geopy_point1, geopy_point2).meters)
+
+
+def point_to_latlon(p: Point) -> tuple[float, float]:
+    """convert a geos Point (lon, lat) to a geopy (lat, lon) tuple"""
+    return (p.y, p.x)
+
+
+def get_map_boundaries(points: list[Point]) -> tuple[Point, Point]:
+    """Calculate the bounding box for a list of geos Points."""
+    if not points:
+        return None, None
+
+    min_lon = min(p.x for p in points) * 0.9
+    max_lon = max(p.x for p in points) * 1.1
+    min_lat = min(p.y for p in points) * 0.9
+    max_lat = max(p.y for p in points) * 1.1
+
+    return Point(min_lon, min_lat), Point(max_lon, max_lat)
 
 
 # Example usage
 if __name__ == "__main__":
-    location_name_1 = "Dresden, Germany"
+    location_name_1 = "Manning Park, BC Canada"
     location_1 = find_location_by_name(location_name_1)
-    location_name_2 = "Paris, France"
+    location_name_2 = "Hope BC Canada"
     location_2 = find_location_by_name(location_name_2)
     if not location_1:
         print(f"Could not find location for: {location_name_1}")
@@ -73,7 +94,7 @@ if __name__ == "__main__":
     if not location_2:
         print(f"Could not find location for: {location_name_2}")
         sys.exit(1)
-    location_point_1 = Point(location_1.latitude, location_1.longitude)
-    location_point_2 = Point(location_2.latitude, location_2.longitude)
+    location_point_1 = Point(location_1.longitude, location_1.latitude)
+    location_point_2 = Point(location_2.longitude, location_2.latitude)
     d = calculate_distance(location_point_1, location_point_2)
     print(f"Distance between {location_name_1} and {location_name_2}: {d.km:.2f} km")

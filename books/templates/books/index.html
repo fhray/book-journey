@@ -33,7 +33,7 @@
             <tr>
                 <td><a href="/books/{{ book.id }}/">{{ book.title }}</a></td>
                 <td>{{ book.author }}</td>
-                <td>{{ book.current_location }}</td>
+                <td>{{ book.current_location_str }}</td>
                 <td>{{ book.latest_checkin_date }}</td>
                 <td>{{ book.total_checkins }}</td>
                 <td> {% if book.owner_username != index_object.username %}<a href="/accounts/user/{{ book.owner_username }}/">{{ book.owner_username }}</a>{% else %} Me {% endif %}</td>

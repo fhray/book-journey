@@ -13,4 +13,5 @@ urlpatterns = [
     path("<int:pk>/delete/", views.delete_book, name="delete"),
     path("follow", views.follow, name="follow"),
     path("anonymous_checkin", views.anonymous_checkin, name="anonymous_checkin"),
+    path("view_all", views.view_all_books, name="view_all_books"),
 ]
