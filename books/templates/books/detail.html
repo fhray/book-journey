@@ -11,6 +11,16 @@
     .container-details {
         display: flex;
     }
+    .details-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* 👈 vertical centering */
+        margin: 20px;
+    }
+    .map-container {
+        flex-grow: 1;
+        margin: 20px;
+    }
 </style>
 <head>
     <link
@@ -24,18 +34,18 @@
 </head>
     <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
     <div class='container-details'>
-        <div style="margin: 20px;">
+        <div class="details-text">
             {% if is_owner %}
                 <p>You are the owner of this book.<br>
                 The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</p>
             {% endif %}
             {% if is_reader %}
-                <p>The owner of the book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
+                <p>The owner of this book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
                 The book's codename is <b>{{ book.codename }}</b>.</p>
             {% endif %}
             <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> in total.</p>
         </div>
-        <div style="flex-grow: 1; margin: 20px;">
+        <div class="map-container">
             <div id="map" style="height: 200px;"></div>
         </div>
     </div>
