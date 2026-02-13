@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const markers = JSON.parse(
     document.getElementById('markers-data').textContent
   );
+  const map_boundaries = JSON.parse(
+    document.getElementById('map-boundaries').textContent
+  );
   last_marker = markers[markers.length - 1];
   let map = new maplibregl.Map({
       container: 'map',
@@ -18,4 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       .addTo(map);
   });
+  console.log("Mpa bounds: ", map_boundaries);
+  map.fitBounds([
+            [map_boundaries.min_lon, map_boundaries.min_lat],
+            [map_boundaries.max_lon, map_boundaries.max_lat]
+        ]);
 });

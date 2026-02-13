@@ -6,7 +6,7 @@ from django.views import generic
 
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
-from .geo import find_location_by_name
+from .geo import find_location_by_name, get_map_boundaries
 from .logic import add_reader_to_book, create_checkin_by_user, create_new_book, get_last_known_location_str, set_book_owner
 from .models import Book
 
@@ -51,16 +51,21 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         book = self.get_object()
         user = self.request.user
         all_checkins = book.checkins.all()
-        location_data = [
-            {
-                "lon": checkin.location.x,
-                "lat": checkin.location.y,
-                "name": checkin.location_name,
-                "date": checkin.checkin_time.date(),
-            }
-            for checkin in all_checkins
-        ]
-        context["location_data"] = location_data
+        context["map_boundaries"] = {"min_lon": -180, "min_lat": -90, "max_lon": 180, "max_lat": 90}
+        context["location_data"] = []
+        if all_checkins:
+            min_bound, max_bound = get_map_boundaries([checkin.location for checkin in all_checkins if checkin.location is not None])
+            context["map_boundaries"] = {"min_lon": min_bound.x, "min_lat": min_bound.y, "max_lon": max_bound.x, "max_lat": max_bound.y}
+            location_data = [
+                {
+                    "lon": checkin.location.x,
+                    "lat": checkin.location.y,
+                    "name": checkin.location_name,
+                    "date": checkin.checkin_time.date(),
+                }
+                for checkin in all_checkins
+            ]
+            context["location_data"] = location_data
         context["is_owner"] = book.user_is_owner(user)
         context["is_reader"] = book.user_is_reader(user)
         context["owner"] = book.get_owner_username() or "Unknown"

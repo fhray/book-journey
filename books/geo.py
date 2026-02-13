@@ -68,6 +68,19 @@ def point_to_latlon(p: Point) -> tuple[float, float]:
     return (p.y, p.x)
 
 
+def get_map_boundaries(points: list[Point]) -> tuple[Point, Point]:
+    """Calculate the bounding box for a list of geos Points."""
+    if not points:
+        return None, None
+
+    min_lon = min(p.x for p in points) * 0.9
+    max_lon = max(p.x for p in points) * 1.1
+    min_lat = min(p.y for p in points) * 0.9
+    max_lat = max(p.y for p in points) * 1.1
+
+    return Point(min_lon, min_lat), Point(max_lon, max_lat)
+
+
 # Example usage
 if __name__ == "__main__":
     location_name_1 = "Manning Park, BC Canada"
