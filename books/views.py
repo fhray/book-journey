@@ -50,6 +50,17 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context = super().get_context_data(**kwargs)
         book = self.get_object()
         user = self.request.user
+        all_checkins = book.checkins.all()
+        location_data = [
+            {
+                "lon": checkin.location.x,
+                "lat": checkin.location.y,
+                "name": checkin.location_name,
+                "date": checkin.checkin_time.date(),
+            }
+            for checkin in all_checkins
+        ]
+        context["location_data"] = location_data
         context["is_owner"] = book.user_is_owner(user)
         context["is_reader"] = book.user_is_reader(user)
         context["owner"] = book.get_owner_username() or "Unknown"
@@ -266,5 +277,4 @@ def view_all_books(request):
         }
         for location in all_current_locations
     ]
-    print("Context data for map:", context_data)
     return render(request, "books/view_all_books.html", {"locations": context_data})
