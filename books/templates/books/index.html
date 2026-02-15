@@ -31,7 +31,7 @@
         <tbody>
         {% for book in index_object.books %}
             <tr>
-                <td><a href="/books/{{ book.id }}/">{{ book.title }}</a></td>
+                <td><a href="/books/{{ book.codename }}/">{{ book.title }}</a></td>
                 <td>{{ book.author }}</td>
                 <td>{{ book.current_location_str }}</td>
                 <td>{{ book.latest_checkin_date }}</td>

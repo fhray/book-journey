@@ -37,6 +37,8 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
     model = Book
     template_name = "books/detail.html"
     context_object_name = "book"
+    slug_field = "codename"
+    slug_url_kwarg = "codename"
 
     def get_queryset(self):
         user = self.request.user
@@ -116,9 +118,9 @@ def checkin_get_book(request):
     return render(request, "books/checkin_get_book.html", {"form": form})
 
 
-def checkin_at_location(request, pk):
+def checkin_at_location(request, codename: str):
     """Creates a new check-in for a given book. This will also add the user as a reader to the book."""
-    book = Book.objects.get(pk=pk)
+    book = Book.objects.get(codename=codename)
     latest_checkin = book.checkins.order_by("-checkin_time").first()
 
     if request.method == "POST":
