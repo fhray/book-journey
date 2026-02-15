@@ -91,7 +91,7 @@ def new_book(request):
             pub_year = form.cleaned_data.get("pub_year") if form.cleaned_data.get("pub_year") else None
             new_book = create_new_book(title=title, author=author, language=language, pub_year=pub_year)
             set_book_owner(new_book, user)
-            return redirect("/books/" + str(new_book.id) + "/checkin")  # Redirect to check-in after successful POST
+            return redirect("/books/" + str(new_book.codename) + "/checkin")  # Redirect to check-in after successful POST
 
     # if a GET (or any other method) we'll create a blank form
     else:
@@ -109,7 +109,7 @@ def checkin_get_book(request):
             codename = form.cleaned_data["codename"]
             try:
                 book = Book.objects.get(codename=codename)
-                return redirect(f"/books/{book.id}/checkin")
+                return redirect(f"/books/{book.codename}/checkin")
             except Book.DoesNotExist:
                 error_msg = f"Sorry, no book with codename '{codename}' was found."
                 return render(request, "books/checkin_get_book.html", {"form": form, "error": error_msg})
@@ -156,7 +156,7 @@ def checkin_at_location(request, codename: str):
             print(f"Check-in created: {checkin}")
             if not book.user_is_reader_or_owner(user):
                 add_reader_to_book(book, user)
-            return redirect(f"/books/{book.id}")  # Redirect after successful POST
+            return redirect(f"/books/{book.codename}")  # Redirect after successful POST
 
     # if a GET (or any other method) we'll create a blank form
     else:
@@ -234,12 +234,12 @@ def anonymous_checkin(request):
     return render(request, "books/anonymous_checkin.html", {"form": form})
 
 
-def unfollow(request, pk):
+def unfollow(request, codename):
     user = request.user
     if user.is_anonymous:
         return redirect("books/please_login.html")
     try:
-        book = Book.objects.get(pk=pk)
+        book = Book.objects.get(codename=codename)
     except Book.DoesNotExist:
         return redirect("/books/")
 
@@ -249,7 +249,7 @@ def unfollow(request, pk):
             print(f"User {user.username} unfollowed book {book.title} (ID: {book.id})")
         return redirect("/books/")  # Redirect to index after unfollowing
 
-    return redirect(f"books/{pk}")
+    return redirect(f"books/{codename}")
 
 
 def delete_book(request, pk):
