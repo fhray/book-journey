@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // )
       .addTo(map);
   });
+  map.addControl(new maplibregl.FullscreenControl());
 });
 
 function toggleMapStyle() {
