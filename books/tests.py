@@ -1,13 +1,16 @@
+import zoneinfo
+from datetime import datetime
+
 from django.contrib.gis.geos import Point
 from django.test import TestCase
+from django.utils import timezone
 
 from books.geo import calculate_distance
+from books.logic import check_valid_checkin_time
 
 from .models import Book, CheckIn
 
 
-# no two checkins on the same day
-# new checkin must be later than last checkin
 class GeoTests(TestCase):
     def test_distance(self):
         point1 = Point(13.4050, 52.5200)  # Berlin
@@ -31,3 +34,18 @@ class GeoTests(TestCase):
         # 879.39 + 852.12 = 1731.51 km
         d = book.distance_travelled_km
         self.assertAlmostEqual(d, 1731.51, delta=5)
+
+
+class CheckInTests(TestCase):
+    def test_checkin_time_validation(self):
+        book = Book.objects.create(codename="TestBook2", title="Test Book 2", author="Author")
+        CheckIn.objects.create(book=book, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        naive_dt1 = datetime(2024, 1, 1, 15, 0, 0)  # Jan 1, 2024 at 3:00 PM (naive)
+        tz = zoneinfo.ZoneInfo("UTC")
+        d1 = naive_dt1.replace(tzinfo=tz)
+        self.assertFalse(check_valid_checkin_time(book, d1))  # same date
+        naive_dt2 = datetime(2023, 12, 31, 15, 0, 0)  # Dec 31, 2023 at 3:00 PM (naive)
+        d2 = naive_dt2.replace(tzinfo=tz)
+        self.assertFalse(check_valid_checkin_time(book, d2))  # earlier than last check
+        future_dt = timezone.now() + timezone.timedelta(seconds=10)
+        self.assertFalse(check_valid_checkin_time(book, future_dt))  # later than last check but in the future

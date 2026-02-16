@@ -8,7 +8,14 @@ from django.views import generic
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
 from .geo import find_location_by_name, get_map_boundaries
-from .logic import add_reader_to_book, create_checkin_by_user, create_new_book, get_last_known_location_str, set_book_owner
+from .logic import (
+    add_reader_to_book,
+    check_valid_checkin_time,
+    create_checkin_by_user,
+    create_new_book,
+    get_last_known_location_str,
+    set_book_owner,
+)
 from .models import Book
 
 
@@ -155,6 +162,14 @@ def checkin_at_location(request, codename: str):
                             second=0,
                         )
                     )
+            if not check_valid_checkin_time(book, checkin_time):
+                error_msg = "Invalid check-in time. (No two checkins on the same day and new checkin must be later than the last one.)"
+                messages.error(request, error_msg)
+                return render(
+                    request,
+                    "books/checkin_details.html",
+                    {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
+                )
             user = request.user
             checkin = create_checkin_by_user(book, location, notes, checkin_time, user)
             print(f"Check-in created: {checkin}")

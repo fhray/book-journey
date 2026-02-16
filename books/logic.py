@@ -94,3 +94,17 @@ def get_last_checkin_time(book: Book) -> timezone.datetime | None:
         return latest_checkin.checkin_time
     else:
         return None
+
+
+def check_valid_checkin_time(book: Book, new_checkin_time: timezone.datetime) -> bool:
+    """Check if the new check-in time is valid (not on the same day as the last check-in and later than the last check-in)."""
+    last_checkin_time = get_last_checkin_time(book)
+    if last_checkin_time:
+        if new_checkin_time.date() == last_checkin_time.date():
+            return False
+        if new_checkin_time.date() < last_checkin_time.date():
+            return False
+    now = timezone.now()
+    if new_checkin_time > now:
+        return False
+    return True
