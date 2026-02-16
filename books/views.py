@@ -308,3 +308,7 @@ def view_all_books(request):
         for location in all_current_locations
     ]
     return render(request, "books/view_all_books.html", {"locations": context_data})
+
+
+def about(request):
+    return render(request, "books/about.html")

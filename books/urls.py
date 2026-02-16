@@ -15,4 +15,5 @@ urlpatterns = [
     path("follow", views.follow, name="follow"),
     path("anonymous_checkin", views.anonymous_checkin, name="anonymous_checkin"),
     path("view_all", views.view_all_books, name="view_all_books"),
+    path("about", views.about, name="about"),
 ]

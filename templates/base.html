@@ -17,7 +17,7 @@
 <body>
   <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
   <div class="container">
-    <a class="navbar-brand" href="{% url 'books:index' %}">Bookjourney</a>
+    <a class="navbar-brand" href="{% url 'books:index' %}">Book Journey</a>
     <div class="collapse navbar-collapse">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
@@ -25,6 +25,9 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{% url 'books:view_all_books' %}">World Map</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'books:about' %}">About</a>
         </li>
       </ul>
     <div class="collapse navbar-collapse justify-content-end">
