@@ -34,7 +34,6 @@ class IndexView(generic.ListView, LoginRequiredMixin):
                 "logged_in": True,
                 "username": user.username,
             }
-        messages.add_message(self.request, messages.INFO, "Hello world cunt.")
         return {
             "books": Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct(),
             "logged_in": True,

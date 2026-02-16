@@ -9,3 +9,17 @@ services:
       - POSTGRES_PASSWORD=password
       - POSTGRES_USER=db_user
       - POSTGRES_DB=bookjourney_db
+  web:
+    build: .
+    command: uv run manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=bookjourney_db
+      - DB_USER=db_user
+      - DB_PASSWORD=password
