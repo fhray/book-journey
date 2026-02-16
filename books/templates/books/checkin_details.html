@@ -5,11 +5,13 @@
 
 {% block content %}
 <fieldset>
-    <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
+    
     {% if latest_location %}
+    <legend><h3><b>Congrats, you found {{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
     <p>This books last known location is: <b>{{ latest_location.location_name }}</b>. Checked in on <b>{{ latest_location.checkin_date }}</b>.<br>
     Would you like to update its location?</p>
     {% else %}
+    <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
     <p>This book has not been checked in anywhere yet.<br>
     The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to update its location here!<br>
     Would you like to create the first check-in now?</p>

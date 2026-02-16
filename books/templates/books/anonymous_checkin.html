@@ -9,7 +9,7 @@
     <p style="color: red;">{{ error_msg }}</p>
 {% endif %}
 {% if success %}
-    <p style="color: green;">Thanks for the check-in! Why not create an account and follow this book on its journey?</p>
+    <p>Thanks for the check-in! Why not <a href="/accounts/signup/">create an account</a> and follow this book on its journey?</p>
 {% endif %}
 {% if not success %}
     {% if book %}

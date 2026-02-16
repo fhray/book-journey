@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.shortcuts import redirect, render
@@ -26,6 +27,7 @@ class IndexView(generic.ListView, LoginRequiredMixin):
                 "logged_in": True,
                 "username": user.username,
             }
+        messages.add_message(self.request, messages.INFO, "Hello world cunt.")
         return {
             "books": Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct(),
             "logged_in": True,
@@ -91,6 +93,7 @@ def new_book(request):
             pub_year = form.cleaned_data.get("pub_year") if form.cleaned_data.get("pub_year") else None
             new_book = create_new_book(title=title, author=author, language=language, pub_year=pub_year)
             set_book_owner(new_book, user)
+            messages.success(request, f"Book '{new_book.title}' created successfully!")
             return redirect("/books/" + str(new_book.codename) + "/checkin")  # Redirect to check-in after successful POST
 
     # if a GET (or any other method) we'll create a blank form
@@ -130,7 +133,8 @@ def checkin_at_location(request, codename: str):
             location_name = form.cleaned_data["location_name"]
             location = find_location_by_name(location_name)
             if not location:
-                error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
+                error_msg = f"Sorry, we could not find any matching location: {location_name}. Try again?"
+                messages.error(request, error_msg)
                 return render(
                     request,
                     "books/checkin_details.html",
@@ -156,6 +160,7 @@ def checkin_at_location(request, codename: str):
             print(f"Check-in created: {checkin}")
             if not book.user_is_reader_or_owner(user):
                 add_reader_to_book(book, user)
+            messages.success(request, "Check-in created successfully!")
             return redirect(f"/books/{book.codename}")  # Redirect after successful POST
 
     # if a GET (or any other method) we'll create a blank form
@@ -221,12 +226,14 @@ def anonymous_checkin(request):
                 location = find_location_by_name(location_name)
                 if not location:
                     error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
+                    messages.success(request, error_msg)
                     return render(request, "books/anonymous_checkin.html", {"form": form, "error": error_msg})
 
                 checkin_time = timezone.now()
                 notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
                 checkin = create_checkin_by_user(book, location, notes=notes, time=checkin_time, user=None)
                 print(f"Anonymous check-in created: {checkin}")
+                messages.success(request, "Check-in created successfully! Thanks for updating the book's location.")
                 return render(request, "books/anonymous_checkin.html", {"success": True})
 
     else:
@@ -269,6 +276,7 @@ def delete_book(request, pk):
                 print(f"Book {book.title} (ID: {book.id}) deleted by user {user.username}")
             else:
                 print(f"Book {book.title} (ID: {book.id}) could not be deleted because it has readers.")
+        messages.INFO(request, f"Book '{book.title}' deleted!")
         return redirect("/books/")  # Redirect to index after deletion
 
     return redirect("books/")
