@@ -11,7 +11,7 @@
     height:75vh; 
     margin-bottom: 10px;
     /* background: black; */
-    background-image: url("{% static 'images/stars2.jpg' %}");
+    background-image: url("{% static 'books/images/stars2.jpg' %}");
   }
 </style>
 <p>All books across this site that are currently travelling the world!</p>
@@ -20,5 +20,5 @@
 <button type="button" onclick="toggleMapStyle()">Switch globe/map view</button>
 
 {{ locations|json_script:"markers-data" }}
-<script type="text/javascript" src="{% static 'js/view_all_books.js' %}"></script>
+<script type="text/javascript" src="{% static 'books/js/view_all_books.js' %}"></script>
 {% endblock %}
