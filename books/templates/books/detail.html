@@ -26,7 +26,7 @@
 {% block extra_head %}
   {{ location_data|json_script:"markers-data" }}
   {{ map_boundaries|json_script:"map-boundaries" }}
-  <script type="text/javascript" src="{% static 'js/detail.js' %}"></script>
+  <script type="text/javascript" src="{% static 'books/js/detail.js' %}"></script>
 {% endblock %}
     <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
     <div class='container-details'>
