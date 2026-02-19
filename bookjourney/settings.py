@@ -31,7 +31,7 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = False
 
 # ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
-ALLOWED_HOSTS = ["book-journey.net", "www.book-journey.net"]
+ALLOWED_HOSTS = ["book-journey.fly.dev", "book-journey.net", "www.book-journey.net"]
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")  # if behind reverse proxy
 
 # for https
@@ -101,7 +101,7 @@ WSGI_APPLICATION = "bookjourney.wsgi.application"
 #     }
 # }
 
-database_url = os.getenv("DB_CONNECTON_STRING_PROD")
+database_url = os.getenv("DATABASE_URL")
 DATABASES = {
     "default": dj_database_url.config(
         default=database_url,
