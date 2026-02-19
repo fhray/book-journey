@@ -101,7 +101,7 @@ WSGI_APPLICATION = "bookjourney.wsgi.application"
 #     }
 # }
 
-database_url = os.getenv("DB_CONNECTON_STRING_DEV")
+database_url = os.getenv("DB_CONNECTON_STRING_PROD")
 DATABASES = {
     "default": dj_database_url.config(
         default=database_url,
