@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for book-journey on 2026-02-19T21:35:29Z
+# fly.toml app configuration file generated for book-journey on 2026-02-19T21:51:14Z
 #
 # See https://fly.io/docs/reference/configuration/ for information about how to use this file.
 #
@@ -10,7 +10,7 @@ console_command = '/code/manage.py shell'
 [build]
 
 [deploy]
-  release_command = 'uv run manage.py migrate --noinput'
+  release_command = 'python manage.py migrate --noinput'
 
 [env]
   PORT = '8000'
