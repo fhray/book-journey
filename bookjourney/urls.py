@@ -17,10 +17,12 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import RedirectView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("books/", include("books.urls")),
     path("accounts/", include("accounts.urls")),  # this needs to be above Django auth app
     path("accounts/", include("django.contrib.auth.urls")),
+    path("", RedirectView.as_view(url="/books/", permanent=False)),
 ]
