@@ -24,5 +24,5 @@ urlpatterns = [
     path("books/", include("books.urls")),
     path("accounts/", include("accounts.urls")),  # this needs to be above Django auth app
     path("accounts/", include("django.contrib.auth.urls")),
-    # path("", RedirectView.as_view(url="/books/", permanent=False)),
+    path("", RedirectView.as_view(url="/books/", permanent=False)),
 ]
