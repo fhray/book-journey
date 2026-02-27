@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
       )
       .addTo(map);
   });
-  map.fitBounds([
-            [map_boundaries.min_lon, map_boundaries.min_lat],
-            [map_boundaries.max_lon, map_boundaries.max_lat]
-        ]);
   map.addControl(new maplibregl.FullscreenControl());
+  map.fitBounds([
+            [map_boundaries.min_lat, map_boundaries.min_lon],
+            [map_boundaries.max_lat, map_boundaries.max_lon]
+        ]);
 });
