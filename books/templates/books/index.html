@@ -46,19 +46,14 @@
     {% endif %}
     <table>
         <thead>
-            <th><form action="/books/new" method="get">
-                    <input type="submit" value="Add a New Book" />
-                </form>
+            <th>
+                <a href="/books/new"><button type="button" class="btn btn-outline-dark">Add a New Book</button></a>
             </th>
             <th>
-                <form action="/books/checkin" method="get">
-                    <input type="submit" value="Check in a book" />
-                </form>
+                <a href="/books/checkin"><button type="button" class="btn btn-outline-dark">Check in a book</button></a>
             </th>
             <th>
-                <form action="/books/follow" method="get">
-                    <input type="submit" value="Follow a book on its journey" />
-                </form>
+                <a href="/books/follow"><button type="button" class="btn btn-outline-dark">Follow a book on its journey</button></a>
             </th>
         </thead>
     </table>

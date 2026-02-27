@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.shortcuts import redirect
@@ -46,6 +47,7 @@ class MyAccountView(generic.TemplateView):
         form = AboutMeForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
+            messages.success(request, "Saved!")
             return redirect("accounts:my_account")  # PRG pattern
 
         # If invalid, re-render page with errors

@@ -201,6 +201,7 @@ def follow(request):
                 return redirect(f"/books/{book.id}/")
             except Book.DoesNotExist:
                 error_msg = f"Sorry, no book with codename '{codename}' was found."
+                messages.error(request, error_msg)
                 return render(request, "books/follow.html", {"form": form, "error": error_msg})
     else:
         form = GetBookForm()

@@ -13,14 +13,14 @@
     {% else %}
     <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
     <p>This book has not been checked in anywhere yet.<br>
-    The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to update its location here!<br>
+    The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to find it on this site!<br>
     Would you like to create the first check-in now?</p>
     {% endif %}
     <form action="" method="post">
         {% csrf_token %}
         {{ form|crispy }}
-        <input type="submit" value="Check In">
-        <input type="button" onclick=location.href="{% url 'books:index' %}" value="Back">
+        <button type="submit" class="btn btn-outline-dark">Submit</button>
+        <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
     </form>
 </fieldset>
 

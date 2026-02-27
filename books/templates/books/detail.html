@@ -70,28 +70,20 @@
     {% endif %}
 <table class="mt-3 button-table">
     <th>
-    <form action="/books/{{ book.codename }}/checkin" method="get">
-        <input type="submit" value="Check-in at a new location" />
-    </form>
+        <a href="/books/{{ book.codename }}/checkin"><button type="button" class="btn btn-outline-dark">Check-in at a new location</button></a>
     </th>
     <th>
-<form action="/books/{{ book.codename }}/unfollow/" method="post">
-    {% csrf_token %}
-        <input type="submit" value="Unfollow this book" />
-    </form>
+        {% csrf_token %}
+        <a href="/books/{{ book.codename }}/unfollow"><button type="button" class="btn btn-outline-dark">Unfollow this book</button></a>
     </th>
 {% if is_owner %}
-<th>
-<form action="/books/{{ book.codename }}/delete/" method="post">
+    <th>
     {% csrf_token %}
-        <input type="submit" value="Delete this book" />
-    </form>
+        <a href="/books/{{ book.codename }}/delete"><button type="button" class="btn btn-outline-dark">Delete this book</button></a>
     </th>
 {% endif %}
 <th>
-<form action="/books" method="get">
-    <input type="submit" value="Back" />
-</form>
+    <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
 </th>
 </table>
 

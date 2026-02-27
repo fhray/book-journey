@@ -22,8 +22,8 @@
     <form action="" method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <input type="submit" value="Submit">
-        <input type="button" onclick=location.href="{% url 'books:index' %}" value="Back">
+        <button type="submit" class="btn btn-outline-dark">Submit</button>
+        <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
     </form>
 {% endif %}
 {% endblock %}

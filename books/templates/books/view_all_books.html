@@ -17,7 +17,7 @@
 <p>All books across this site that are currently travelling the world!</p>
 
 <div id="map"></div>
-<button type="button" onclick="toggleMapStyle()">Switch globe/map view</button>
+<button type="button" onclick="toggleMapStyle()" class="btn btn-outline-dark">Switch globe/map view</button>
 
 {{ locations|json_script:"markers-data" }}
 <script type="text/javascript" src="{% static 'books/js/view_all_books.js' %}"></script>

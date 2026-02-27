@@ -27,7 +27,7 @@
 
     <!-- Brand -->
     <a class="navbar-brand" href="{% url 'books:index' %}">
-      Book Journey
+      Bookjourney
     </a>
 
     <!-- Hamburger (mobile only) -->
@@ -61,7 +61,7 @@
               <strong>
                 <a class="text-light text-decoration-none"
                    href="{% url 'accounts:my_account' %}">
-                  {{ user.username }}
+                  <span class="badge bg-info text-dark">{{ user.username }}</span>
                 </a>
               </strong>
             </span>
@@ -120,7 +120,7 @@
         <li class="nav-item">
           <a class="nav-link"
              href="{% url 'accounts:my_account' %}">
-            My Account
+            <span class="badge bg-info text-dark">{{ user.username }}</span>
           </a>
         </li>
 

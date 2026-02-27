@@ -22,24 +22,22 @@
         </div>
     {% endif %}
 
-    <button type="submit">Save changes</button>
+    <button type="submit" class="btn btn-outline-dark">Save changes</button>
 </form>
 
 <b>Books created:</b> {{ user.number_of_books_created }} <br/>
 <b>Books read:</b> {{ user.number_of_books_reading }}
 </p>
-<p align="left"><a href="{% url 'password_change' %}">Change Password</a></p>
 <table>
     <th>
-    <form action="/books" method="get">
-        <input type="submit" value="Go Back" />
-    </form>
+        <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
     </th>
     <th>
-    {% csrf_token %}
-    <form action="/accounts/delete" method="post">
-        <input type="submit" value="Delete my account" />
-    </form>
+        <a href="{% url 'password_change' %}"><button type="button" class="btn btn-outline-dark">Change Password</button></a>
+    </th>
+    <th>
+        {% csrf_token %}
+        <a href="/accounts/delete"><button type="button" class="btn btn-outline-dark">Delete my account</button></a>
     </th>
 </table>
 {% endblock %}
