@@ -19,26 +19,71 @@ from .logic import (
 from .models import Book
 
 
-class IndexView(generic.ListView, LoginRequiredMixin):
+class IndexView(generic.TemplateView):
     template_name = "books/index.html"
     context_object_name = "index_object"  # change how the queryset is referenced in response.context (default: "object_list")
 
-    def get_queryset(self):
+    def get(self, request, *args, **kwargs):
+        user = request.user
+        if not user.is_authenticated and request.GET:
+            form = GetBookForm(request.GET)
+            if form.is_valid():
+                codename = form.cleaned_data["codename"]
+                try:
+                    book = Book.objects.get(codename=codename)
+                    latest_checkin = book.checkins.order_by("-checkin_time").first()
+                    request.session["checkin_book_id"] = book.id  # to retrieve the book in the next step
+                    checkin_form = AnonymousCheckinForm()
+                    return render(
+                        request,
+                        "books/anonymous_checkin.html",
+                        {"book": book, "latest_checkin": latest_checkin, "form": checkin_form},
+                    )
+                except Book.DoesNotExist:
+                    error_msg = f"Sorry, no book with codename '{codename}' was found."
+                    messages.error(request, error_msg)
+                    return render(request, "books/index.html", {"form": form, "error": error_msg, "logged_in": user.is_authenticated})
+            return render(request, "books/index.html", {"form": form, "logged_in": user.is_authenticated})
+        context = self.get_context_data(**kwargs)
+        return render(request, "books/index.html", context)
+
+    def post(self, request, *args, **kwargs):
+        user = request.user
+        form = AnonymousCheckinForm(request.POST)
+        if form.is_valid():
+            location_name = form.cleaned_data["location_name"]
+            location = find_location_by_name(location_name)
+            if not location:
+                error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
+                messages.error(request, error_msg)
+                return render(request, "books/anonymous_checkin.html", {"form": form, "error": error_msg})
+            checkin_time = timezone.now()
+            notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
+            book_id = request.session.get("checkin_book_id")
+            if not book_id:
+                return redirect("/books/anonymous_checkin")  # session expired
+            book = Book.objects.get(id=book_id)
+            checkin = create_checkin_by_user(book, location, notes=notes, time=checkin_time, user=None)
+            print(f"Anonymous check-in created: {checkin}")
+            messages.success(request, "Check-in created successfully! Thanks for updating this book's location.")
+            return redirect("/books/")
+        return render(request, "books/anonymous_checkin.html", {"form": form, "logged_in": user.is_authenticated})
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
         user = self.request.user
-        if user.is_anonymous:
-            return {"books": Book.objects.none(), "logged_in": False}
-        if user.is_superuser:
-            return {
-                "books": Book.objects.all(),
-                "msg": "You are viewing all books as a superuser.",
-                "logged_in": True,
-                "username": user.username,
-            }
-        return {
-            "books": Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct(),
-            "logged_in": True,
-            "username": user.username,
-        }
+        context["logged_in"] = self.request.user.is_authenticated
+        if user.is_authenticated:
+            if user.is_superuser:
+                context["msg"] = "You are viewing all books as a superuser."
+                books = Book.objects.all()
+            else:
+                books = Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct()
+            context["books"] = books
+        else:
+            form = GetBookForm()
+            context["form"] = form
+        return context
 
 
 class DetailView(generic.DetailView, LoginRequiredMixin):

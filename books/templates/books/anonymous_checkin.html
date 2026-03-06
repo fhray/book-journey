@@ -1,29 +1,28 @@
 {% extends 'base.html' %}
+{% load crispy_forms_tags %}
 
-{% block title %}Anonymous Book Check-in{% endblock %}
+{% block title %}Checkin Details{% endblock %}
 
 {% block content %}
-<h2>Update a books location!</h2>
-{% csrf_token %}
-{% if error_msg %}
-    <p style="color: red;">{{ error_msg }}</p>
-{% endif %}
-{% if success %}
-    <p>Thanks for the check-in! Why not <a href="/accounts/signup/">create an account</a> and follow this book on its journey?</p>
-{% endif %}
-{% if not success %}
-    {% if book %}
-        <p>You are updating the location for the book: <strong>{{ book.title }} by {{ book.author }}</strong></p>
-        <p>The last known location was: {{ last_locations_str }}</p>
+<fieldset>
+    
+    {% if latest_checkin %}
+    <legend><h3><b>Congrats, you found {{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
+    <p>This books last known location is: <b>{{ latest_checkin.location_name }}</b>, checked in on <b>{{ latest_checkin.checkin_date }}</b> by <b> {% if latest_checkin.by_user %}{{ latest_checkin.by_user }}{% else %}Anonymous{% endif %}</b>.<br>
+        {% if latest_checkin.notes %}
+        They left the following note: <i>"{{ latest_checkin.notes }}"</i><br>
+        {% endif %}
+    Would you like to update its location?</p>
     {% else %}
-        <p>Please enter the codename of the book you found.</p>
+    <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
+    <p>This book has not been checked in anywhere yet.<br>
+    Would you like to create the first check-in now?</p>
     {% endif %}
-
     <form action="" method="post">
         {% csrf_token %}
-        {{ form.as_p }}
+        {{ form|crispy }}
         <button type="submit" class="btn btn-outline-dark">Submit</button>
         <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
     </form>
-{% endif %}
+</fieldset>
 {% endblock %}

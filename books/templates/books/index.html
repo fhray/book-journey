@@ -1,22 +1,17 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load crispy_forms_tags %}
 
 {% block title %}Bookjourney Home{% endblock %}
 
 {% block content %}
- 
-    <!-- <p align="right">Hi, {{ index_object.username }}</p>
-    <p align="right"><a href="{% url 'accounts:my_account' %}">Manage Account</a></p>
-    <form action="{% url 'logout' %}" method="post">
-  {% csrf_token %}
-  <button type="submit" style="float: right;">Log Out</button>
-</form>  -->
-{% if index_object.logged_in %}
-{% if index_object.msg %}
-    <p>{{ index_object.msg }}</p>
+
+{% if logged_in %}
+{% if msg %}
+    <p>{{ msg }}</p>
 {% endif %}
     <h2>Your Books</h2>
-    {% if index_object.books %}
+    {% if books %}
         <table class="table table-striped">
         <thead>
             <tr>
@@ -29,7 +24,7 @@
             </tr>
         </thead>
         <tbody>
-        {% for book in index_object.books %}
+        {% for book in books %}
             <tr>
                 <td><a href="/books/{{ book.codename }}/">{{ book.title }}</a></td>
                 <td>{{ book.author }}</td>
@@ -61,11 +56,36 @@
     
     
 {% else %}
-    <h2>Welcome to Book Journey!</h2>
-    <p>Have you ever wondered where the books that you donated or left at book exchanges ended up? This site lets you follow your old books on their journey around the world! <br>
-    <a href="/books/about">How it works.</a><br>
-    Found a travelling book? <a href="/books/anonymous_checkin">Update its current location </a> in less than a minute (no registration needed)!</p>
-    <p><a href="/accounts/signup/">Create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+    <!-- <h2>Welcome to Book Journey!</h2> -->
+    <div class="row">
+        <div class="col-sm-6">
+        <div class="card border-dark mb-3">
+            <div class="card-header">Welcome to Bookjourney!</div>
+            <div class="card-body text-dark">
+                <!-- <h5 class="card-title">welcom2 bookjourney</h5> -->
+                <p class="card-text">Have you ever wondered where the books that you donated or left at book exchanges ended up? This site lets you follow your old books on their journey around the world! <br>
+            <a href="/books/about">How it works.</a></p>
+            <p class="card-text"><a href="/accounts/signup/">Create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+            </div>
+        </div>
+        </div>
+        <div class="col-sm-6">
+        <div class="card border-dark mb-3">
+            <div class="card-header">Found a travelling book?</div>
+            <div class="card-body text-dark">
+                <!-- <h5 class="card-title">welcom2 bookjourney</h5> -->
+                <p class="card-text">Update its current location in less than a minute (no registration needed). </p>
+                <form action="" method="get">
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-outline-dark">Submit</button>
+                    <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+                </form>
+            </div>
+            
+        </div>
+        </div>
+    </div>
+    
     
 {% endif %}
 {% endblock %}
