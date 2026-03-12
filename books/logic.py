@@ -70,6 +70,17 @@ def create_checkin_by_user(book: Book, location: Location, notes: str, time: tim
     return checkin
 
 
+def create_anonymous_checkin(
+    book: Book, latitude: float, longitude: float, location_name: str, notes: str, time: timezone.datetime
+) -> CheckIn:
+    """Create and return a new CheckIn instance."""
+    # longitude: x-axis, latitude: y-axis
+    location_point = Point(longitude, latitude)
+    checkin = CheckIn(book=book, location=location_point, location_name=location_name, notes=notes, checkin_time=time, by_user=None)
+    checkin.save()
+    return checkin
+
+
 def add_reader_to_book(book: Book, user) -> None:
     """Add a user as a reader to a book."""
     book.readers.add(user)

@@ -7,10 +7,11 @@ from django.views import generic
 
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
-from .geo import find_location_by_name, get_map_boundaries
+from .geo import find_location_by_name, get_map_boundaries, get_town_and_country_str
 from .logic import (
     add_reader_to_book,
     check_valid_checkin_time,
+    create_anonymous_checkin,
     create_checkin_by_user,
     create_new_book,
     get_last_known_location_str,
@@ -51,22 +52,40 @@ class IndexView(generic.TemplateView):
         user = request.user
         form = AnonymousCheckinForm(request.POST)
         if form.is_valid():
+            book_id = request.session.get("checkin_book_id")
+            if not book_id:
+                return redirect("/books/anonymous_checkin")  # session expired
+            book = Book.objects.get(id=book_id)
+            if request.POST.get("confirmed_location_name"):  # user confirmed location, create checkin
+                confirmed_name = request.POST.get("confirmed_location_name")
+                confirmed_latitude = float(request.POST.get("confirmed_lat"))
+                confirmed_longitude = float(request.POST.get("confirmed_lon"))
+                print("User confirmed location:", confirmed_name)
+                checkin_time = timezone.now()
+                notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
+                _ = create_anonymous_checkin(book, confirmed_latitude, confirmed_longitude, confirmed_name, notes, checkin_time)
+                messages.success(request, "Check-in created successfully! Thanks for updating this book's location.")
+                return redirect("/books/")
+            # get location from user input
             location_name = form.cleaned_data["location_name"]
             location = find_location_by_name(location_name)
             if not location:
                 error_msg = f"Sorry, I could not find any matching location: {location_name}. Try again?"
                 messages.error(request, error_msg)
                 return render(request, "books/anonymous_checkin.html", {"form": form, "error": error_msg})
-            checkin_time = timezone.now()
-            notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
-            book_id = request.session.get("checkin_book_id")
-            if not book_id:
-                return redirect("/books/anonymous_checkin")  # session expired
-            book = Book.objects.get(id=book_id)
-            checkin = create_checkin_by_user(book, location, notes=notes, time=checkin_time, user=None)
-            print(f"Anonymous check-in created: {checkin}")
-            messages.success(request, "Check-in created successfully! Thanks for updating this book's location.")
-            return redirect("/books/")
+            pending_location_name = get_town_and_country_str(location)
+            return render(
+                request,
+                "books/anonymous_checkin.html",
+                {
+                    "form": form,
+                    "book": book,
+                    "pending_location_name": pending_location_name,  # triggers modal in template
+                    "pending_latitude": location.latitude,
+                    "pending_longitude": location.longitude,
+                    "logged_in": user.is_authenticated,
+                },
+            )
         return render(request, "books/anonymous_checkin.html", {"form": form, "logged_in": user.is_authenticated})
 
     def get_context_data(self, **kwargs):
