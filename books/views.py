@@ -191,18 +191,71 @@ def checkin_get_book(request):
     return render(request, "books/checkin_get_book.html", {"form": form})
 
 
-def checkin_at_location(request, codename: str):
-    """Creates a new check-in for a given book. This will also add the user as a reader to the book."""
-    book = Book.objects.get(codename=codename)
-    latest_checkin = book.checkins.order_by("-checkin_time").first()
+class CheckinDetailsView(generic.TemplateView):
+    template_name = "books/checkin_details.html"
 
-    if request.method == "POST":
+    def get(self, request, *args, **kwargs):
+        user = request.user
+        if not user.is_authenticated:
+            return redirect("books/please_login.html")
+        form = CheckInForm(request.GET)
+        codename = kwargs["codename"]
+        book = Book.objects.get(codename=codename)
+        latest_checkin = book.checkins.order_by("-checkin_time").first()
+        return render(
+            request,
+            "books/checkin_details.html",
+            {"book": book, "latest_location": latest_checkin, "error": None, "form": form},
+        )
+
+    # def checkin_at_location(request, codename: str):
+    def post(self, request, *args, **kwargs):
+        """Creates a new check-in for a given book. This will also add the user as a reader to the book."""
+        codename = kwargs["codename"]
+        book = Book.objects.get(codename=codename)
+        latest_checkin = book.checkins.order_by("-checkin_time").first()
+
         # create a form instance and populate it with data from the request:
         form = CheckInForm(request.POST)
+        user = request.user
         if form.is_valid():
+            if request.POST.get("confirmed_location_name"):  # user confirmed location, create checkin
+                confirmed_name = request.POST.get("confirmed_location_name")
+                confirmed_latitude = float(request.POST.get("confirmed_lat"))
+                confirmed_longitude = float(request.POST.get("confirmed_lon"))
+                checkin_time = timezone.now()
+                if not form.cleaned_data.get("checkin_time_now"):
+                    manual_date = form.cleaned_data.get("checkin_manual_date")
+                    if manual_date:
+                        checkin_time = timezone.make_aware(
+                            timezone.datetime(
+                                year=manual_date.year,
+                                month=manual_date.month,
+                                day=manual_date.day,
+                                hour=12,
+                                minute=0,
+                                second=0,
+                            )
+                        )
+                if not check_valid_checkin_time(book, checkin_time):
+                    error_msg = "Invalid check-in time. (No two checkins on the same day and new checkin must be later than the last one.)"
+                    messages.error(request, error_msg)
+                    return render(
+                        request,
+                        "books/checkin_details.html",
+                        {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
+                    )
+                notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
+                checkin = create_checkin_by_user(book, confirmed_latitude, confirmed_longitude, confirmed_name, notes, checkin_time, user)
+                print(f"Check-in created: {checkin}")
+                if not book.user_is_reader_or_owner(user):
+                    add_reader_to_book(book, user)
+                messages.success(request, "Check-in created successfully! Thanks for updating this book's location.")
+                return redirect(f"/books/{book.codename}/")
+            # get location from user input
             location_name = form.cleaned_data["location_name"]
-            location = find_location_by_name(location_name)
-            if not location:
+            pending_location = find_location_by_name(location_name)
+            if not pending_location:
                 error_msg = f"Sorry, we could not find any matching location: {location_name}. Try again?"
                 messages.error(request, error_msg)
                 return render(
@@ -210,45 +263,23 @@ def checkin_at_location(request, codename: str):
                     "books/checkin_details.html",
                     {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
                 )
-            notes = form.cleaned_data.get("notes") if form.cleaned_data.get("notes") else None
-            checkin_time = timezone.now()
-            if not form.cleaned_data.get("checkin_time_now"):
-                manual_date = form.cleaned_data.get("checkin_manual_date")
-                if manual_date:
-                    checkin_time = timezone.make_aware(
-                        timezone.datetime(
-                            year=manual_date.year,
-                            month=manual_date.month,
-                            day=manual_date.day,
-                            hour=12,  # set to noon to avoid timezone issues
-                            minute=0,
-                            second=0,
-                        )
-                    )
-            if not check_valid_checkin_time(book, checkin_time):
-                error_msg = "Invalid check-in time. (No two checkins on the same day and new checkin must be later than the last one.)"
-                messages.error(request, error_msg)
-                return render(
-                    request,
-                    "books/checkin_details.html",
-                    {"book": book, "latest_location": latest_checkin, "error": error_msg, "form": form},
-                )
-            user = request.user
-            checkin = create_checkin_by_user(book, location, notes, checkin_time, user)
-            print(f"Check-in created: {checkin}")
-            if not book.user_is_reader_or_owner(user):
-                add_reader_to_book(book, user)
-            messages.success(request, "Check-in created successfully!")
-            return redirect(f"/books/{book.codename}")  # Redirect after successful POST
-
-    # if a GET (or any other method) we'll create a blank form
-    else:
-        form = CheckInForm()
-    return render(
-        request,
-        "books/checkin_details.html",
-        {"book": book, "latest_location": latest_checkin, "error": None, "form": form},
-    )
+            pending_location_name = get_town_and_country_str(pending_location)
+            return render(
+                request,
+                "books/checkin_details.html",
+                {
+                    "form": form,
+                    "book": book,
+                    "pending_location_name": pending_location_name,  # triggers modal in template
+                    "pending_latitude": pending_location.latitude,
+                    "pending_longitude": pending_location.longitude,
+                },
+            )
+        return render(
+            request,
+            "books/checkin_details.html",
+            {"book": book, "latest_location": latest_checkin, "error": form.errors, "form": form},
+        )
 
 
 def follow(request):

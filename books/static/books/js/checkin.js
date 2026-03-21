@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const modal = new bootstrap.Modal(modalElement);
         modal.show();
         document.getElementById('confirmBtn').addEventListener('click', function () {
+            console.log('Confirm button clicked');
             const confirmed_location_name = JSON.parse(
                 document.getElementById('confirmed_location_name').textContent
             );
@@ -20,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelector('[name=confirmed_lat]').value = confirmed_lat;
             document.querySelector('[name=confirmed_lon]').value = confirmed_lon;
 
-            document.querySelector('form').submit();
+            document.querySelector('#checkinForm').submit();
         });
     }
 

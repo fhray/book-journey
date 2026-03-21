@@ -26,7 +26,7 @@
     <p>This book has not been checked in anywhere yet.<br>
     Would you like to create the first check-in now?</p>
     {% endif %}
-    <form action="" method="post">
+    <form id="checkinForm" action="" method="post">
         {% csrf_token %}
         {{ form|crispy }}
         <button type="submit" class="btn btn-outline-dark">Submit</button>
@@ -62,9 +62,9 @@
 {{ pending_location_name|json_script:"confirmed_location_name" }}
 {{ pending_latitude|json_script:"confirmed_lat" }}
 {{ pending_longitude|json_script:"confirmed_lon" }}
-<script type="text/javascript" src="{% static 'books/js/anonymous_checkin.js' %}"></script>
+<script type="text/javascript" src="{% static 'books/js/checkin.js' %}"></script>
 {% endif %}
 {{ pending_latitude|json_script:"pending_lat" }}
 {{ pending_longitude|json_script:"pending_lon" }}
-<script type="text/javascript" src="{% static 'books/js/anonymous_checkin_map.js' %}"></script>
+<script type="text/javascript" src="{% static 'books/js/checkin_map.js' %}"></script>
 {% endblock %}
