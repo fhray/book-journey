@@ -198,14 +198,17 @@ class CheckinDetailsView(generic.TemplateView):
         user = request.user
         if not user.is_authenticated:
             return redirect("books/please_login.html")
-        form = CheckInForm(request.GET)
+        if request.GET:
+            form = CheckInForm(request.GET)
+        else:
+            form = CheckInForm()
         codename = kwargs["codename"]
         book = Book.objects.get(codename=codename)
         latest_checkin = book.checkins.order_by("-checkin_time").first()
         return render(
             request,
             "books/checkin_details.html",
-            {"book": book, "latest_location": latest_checkin, "error": None, "form": form},
+            {"book": book, "latest_checkin": latest_checkin, "error": None, "form": form},
         )
 
     # def checkin_at_location(request, codename: str):

@@ -14,9 +14,9 @@
 </style>
 <fieldset>
     
-    {% if latest_location %}
-    <legend><h3><b>Congrats, you found {{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
-    <p>This books last known location is: <b>{{ latest_location.location_name }}</b>. Checked in on <b>{{ latest_location.checkin_date }}</b>.<br>
+    {% if latest_checkin %}
+    <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
+    <p>This books last known location is: <b>{{ latest_checkin.location_name }}</b>. Checked in on <b>{{ latest_checkin.checkin_date }}</b>.<br>
     {% if latest_checkin.notes %}
         They left the following note: <i>"{{ latest_checkin.notes }}"</i><br>
         {% endif %}
