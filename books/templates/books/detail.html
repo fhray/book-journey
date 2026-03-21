@@ -20,7 +20,7 @@
     .map-container {
         flex-grow: 1;
         margin: 20px;
-        min-width: 50%;
+        min-width: 66%;
     }
 </style>
 {% block extra_head %}
@@ -42,7 +42,7 @@
             <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> in total.</p>
         </div>
         <div class="map-container">
-            <div id="map" style="height: 200px;"></div>
+            <div id="map" style="height: 200px; border-radius: 15px;"></div>
         </div>
     </div>
     <h3>Check-ins:</h3>
@@ -60,8 +60,9 @@
                 </h2>
                 <div id="panelsStayOpen-collapse{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
                 <div class="accordion-body">
-                    Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"> {% else %}Anonymous{% endif %}</b> <br>
-                    Note: {{ checkin.notes|default:"-" }}
+                    Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a></b> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"> {% else %}Anonymous{% endif %}</b>
+                    {% if checkin.notes %} with the following note: {% endif %} <br>
+                    {% if checkin.notes %}<i>"{{ checkin.notes|linebreaksbr }}"</i> {%else %}<i>No note</i>{% endif %}
                 </div>
                 </div>
             </div>
