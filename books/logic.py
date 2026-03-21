@@ -60,12 +60,24 @@ def create_random_codename() -> str:
     return codeword
 
 
-def create_checkin_by_user(book: Book, location: Location, notes: str, time: timezone.datetime, user: User) -> CheckIn:
+def create_checkin_by_user(
+    book: Book, latitude: float, longitude: float, location_name: str, notes: str, time: timezone.datetime, user: User
+) -> CheckIn:
     """Create and return a new CheckIn instance."""
     # longitude: x-axis, latitude: y-axis
-    location_point = Point(location.longitude, location.latitude)
-    location_name = get_town_and_country_str(location) or location.address
+    location_point = Point(longitude, latitude)
     checkin = CheckIn(book=book, location=location_point, location_name=location_name, notes=notes, checkin_time=time, by_user=user)
+    checkin.save()
+    return checkin
+
+
+def create_anonymous_checkin(
+    book: Book, latitude: float, longitude: float, location_name: str, notes: str, time: timezone.datetime
+) -> CheckIn:
+    """Create and return a new CheckIn instance."""
+    # longitude: x-axis, latitude: y-axis
+    location_point = Point(longitude, latitude)
+    checkin = CheckIn(book=book, location=location_point, location_name=location_name, notes=notes, checkin_time=time, by_user=None)
     checkin.save()
     return checkin
 

@@ -39,11 +39,11 @@ class CheckInForm(forms.Form):
 
 
 class GetBookForm(forms.Form):
-    codename = forms.CharField(label="Please provide the codename that is noted in the book", max_length=50)
-    step = forms.CharField(widget=forms.HiddenInput(), initial="get_book")
+    codename = forms.CharField(label="Just provide the codename that is noted in the book", max_length=50)
+    # step = forms.CharField(widget=forms.HiddenInput(), initial="get_book")
 
 
 class AnonymousCheckinForm(forms.Form):
     location_name = forms.CharField(label="Location (Town, Country)", max_length=100)
     notes = forms.CharField(label="Add a note! (optional)", widget=forms.Textarea, required=False)
-    step = forms.CharField(widget=forms.HiddenInput(), initial="set_location")
+    # step = forms.CharField(widget=forms.HiddenInput(), initial="set_location")

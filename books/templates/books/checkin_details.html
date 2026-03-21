@@ -1,14 +1,25 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
+{% load static %}
 
 {% block title %}Checkin Details{% endblock %}
 
 {% block content %}
+<style>
+  #map2 {
+    border: 1px solid #ccc;
+    border-radius: 14px;
+    height:25vh;
+  }
+</style>
 <fieldset>
     
     {% if latest_location %}
     <legend><h3><b>Congrats, you found {{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
     <p>This books last known location is: <b>{{ latest_location.location_name }}</b>. Checked in on <b>{{ latest_location.checkin_date }}</b>.<br>
+    {% if latest_checkin.notes %}
+        They left the following note: <i>"{{ latest_checkin.notes }}"</i><br>
+        {% endif %}
     Would you like to update its location?</p>
     {% else %}
     <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
@@ -16,14 +27,47 @@
     The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that other people who find it are able to find it on this site!<br>
     Would you like to create the first check-in now?</p>
     {% endif %}
-    <form action="" method="post">
+    <form id="checkinForm" action="" method="post">
         {% csrf_token %}
         {{ form|crispy }}
         <button type="submit" class="btn btn-outline-dark">Submit</button>
         <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+        <input type="hidden" name="confirmed_location_name" value="">
+        <input type="hidden" name="confirmed_lat" value="">
+        <input type="hidden" name="confirmed_lon" value="">
     </form>
 </fieldset>
 
+{% if pending_location_name %}
+<!-- Modal -->
+<div class="modal fade" id="confirmLocationModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Location</h5>
+      </div>
+      <div class="modal-body">
+        <p>Is this the correct location?</p>
+        <p><strong>{{ pending_location_name }}</strong></p>
+        <div id="map2"></div>
+      </div>
+      <div class="modal-footer">
+        <!-- Cancel: just closes modal, user can edit the form -->
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, try again</button>
+        <!-- Confirm: resubmits form with hidden location fields -->
+        <button type="button" class="btn btn-primary" id="confirmBtn">Yes, check in here</button>
+      </div>
+    </div>
+  </div>
+</div>
+{{ pending_location_name|json_script:"confirmed_location_name" }}
+{{ pending_latitude|json_script:"confirmed_lat" }}
+{{ pending_longitude|json_script:"confirmed_lon" }}
+<script type="text/javascript" src="{% static 'books/js/checkin.js' %}"></script>
+{% endif %}
+{{ pending_latitude|json_script:"pending_lat" }}
+{{ pending_longitude|json_script:"pending_lon" }}
+<script type="text/javascript" src="{% static 'books/js/checkin_map.js' %}"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {

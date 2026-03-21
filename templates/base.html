@@ -182,6 +182,7 @@
             toast.show()
         })
     });
+    document.cookie = "timezone=" + Intl.DateTimeFormat().resolvedOptions().timeZone + "; path=/";
   </script>
   {% endblock %}
 </body>

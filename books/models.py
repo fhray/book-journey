@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib.gis.db import models as gis_models
 from django.db import models
+from django.utils import timezone
 
 from .geo import calculate_distance
 
@@ -148,4 +149,5 @@ class CheckIn(models.Model):
 
     @property
     def checkin_date(self):
-        return self.checkin_time.date()
+        local_time = timezone.localtime(self.checkin_time)
+        return local_time.date()
