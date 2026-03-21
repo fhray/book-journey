@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +17,11 @@
     .offcanvas-backdrop.show {
       backdrop-filter: blur(6px);
       background-color: rgba(0, 0, 0, 0.4);
+    }
+    body {
+      background-image: url("{% static 'books/images/snow_landscape.jpeg' %}");
+      background-repeat: no-repeat;
+      background-size: cover;
     }
   </style>
 
