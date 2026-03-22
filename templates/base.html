@@ -12,18 +12,7 @@
   </script>
   <script src="https://unpkg.com/maplibre-gl@^5.17.0/dist/maplibre-gl.js"></script>
   <link href="https://unpkg.com/maplibre-gl@^5.17.0/dist/maplibre-gl.css" rel="stylesheet" />
-
-  <style>
-    .offcanvas-backdrop.show {
-      backdrop-filter: blur(6px);
-      background-color: rgba(0, 0, 0, 0.4);
-    }
-    body {
-      background-image: url("{% static 'books/images/snow_landscape.jpeg' %}");
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
-  </style>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
   {% block extra_head %}{% endblock %}
 </head>
