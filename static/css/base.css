@@ -6,6 +6,9 @@ body {
     background-image: url("../images/snow_landscape.jpeg");
     background-repeat: no-repeat;
     background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    min-height: 100vh;
 }
 .asteriskField {
     display: none;
