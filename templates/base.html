@@ -17,7 +17,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom mb-3">
   <div class="container">
 
     <!-- Brand -->
@@ -170,6 +170,7 @@
   </div>
   {% block extra_scripts %}
   <script>
+    // show toast messages
     document.addEventListener('DOMContentLoaded', function () {
         const toastElList = document.querySelectorAll('.toast')
         toastElList.forEach(function (toastEl) {
@@ -177,7 +178,19 @@
             toast.show()
         })
     });
+
+    // save timezone in cookie for middleware
     document.cookie = "timezone=" + Intl.DateTimeFormat().resolvedOptions().timeZone + "; path=/";
+
+    // highlight current page in navbar
+    let menuItems = document.querySelectorAll('.nav-link');
+    let currentPath = window.location.pathname;
+    menuItems.forEach((item) => {
+      if (item.getAttribute('href') === currentPath.split('/').pop() || item.getAttribute('href') === currentPath) {
+        item.classList.add('active');
+        item.setAttribute('aria-current', 'page');
+      }
+    });
   </script>
   {% endblock %}
 </body>

@@ -10,3 +10,6 @@ body {
 .asteriskField {
     display: none;
 }
+.navbar-custom {
+  background-color: rgba(0, 0, 0, 0.1);
+}
