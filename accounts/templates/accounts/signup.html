@@ -4,10 +4,16 @@
 {% block title %}Sign Up{% endblock %}
 
 {% block content %}
-<h2>Welcome to Bookjourney :)</h2>
-<form method="post">
-  {% csrf_token %}
-  {{ form|crispy }}
-  <button type="submit" class="btn btn-outline-dark">Sign Up</button>
-</form>
+<div class="col-sm-6">
+  <div class="card border-dark mb-3">
+    <div class="card-body text-dark">
+      <h2>Welcome to BookJourney :)</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form|crispy }}
+        <button type="submit" class="btn btn-outline-dark">Sign Up</button>
+      </form>
+    </div>
+  </div>    
+</div>
 {% endblock %}

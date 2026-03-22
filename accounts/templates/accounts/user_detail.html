@@ -2,17 +2,23 @@
 {% block title %}User Detail{% endblock %}
 
 {% block content %}
-<h2>User: {{ user.username }}</h2>
+<div class="col-sm-6">
+  <div class="card border-dark mb-3">
+    <div class="card-body text-dark">
+        <h2>{{ user.username }}</h2>
 
-<form action="{% url 'logout' %}" method="post"></form>
-<p align="left">Home country: {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
-About me: {{ user.about_me }} <br/><br/>
-Books created: {{ user.number_of_books_created }} <br/>
-Books read: {{ user.number_of_books_reading }} <br/>
-Total check-ins made: {{ user.number_of_checkins }}
-</p>
-    {% csrf_token %}
-    <form action="/books" method="get">
-        <input type="submit" value="Back" />
-    </form>
+        <form action="{% url 'logout' %}" method="post"></form>
+        <p align="left">From: {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
+        About me: <i>{{ user.about_me|linebreaksbr }} </i><br/><br/>
+        Books created: {{ user.number_of_books_created }} <br/>
+        Books read: {{ user.number_of_books_reading }} <br/>
+        Total check-ins made: {{ user.number_of_checkins }}
+        </p>
+            {% csrf_token %}
+            <form action="/books" method="get">
+                <input type="submit" value="Back" />
+            </form>
+    </div>
+  </div>
+</div>
 {% endblock %}
