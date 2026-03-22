@@ -14,11 +14,17 @@
     background-image: url("{% static 'books/images/stars2.jpg' %}");
   }
 </style>
-<p>All books across this site that are currently travelling the world!</p>
+<div class="col-sm-12">
+  <div class="card border-dark mb-3">
+    <!-- <div class="card-header">All books across this site that are currently travelling the world!</div> -->
+    <div class="card-body text-dark">
+      <p>All books across this site that are currently travelling the world!</p>
 
-<div id="map"></div>
-<button type="button" onclick="toggleMapStyle()" class="btn btn-outline-dark">Switch globe/map view</button>
-
+      <div id="map"></div>
+      <button type="button" onclick="toggleMapStyle()" class="btn btn-outline-dark">Switch globe/map view</button>
+    </div>
+  </div>
+</div>
 {{ locations|json_script:"markers-data" }}
 <script type="text/javascript" src="{% static 'books/js/view_all_books.js' %}"></script>
 {% endblock %}

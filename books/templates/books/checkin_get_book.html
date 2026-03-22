@@ -4,11 +4,18 @@
 {% block title %}Checkin a Book{% endblock %}
 
 {% block content %}
-<h2>Check-in a book!</h2>
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form|crispy }}
-    <button type="submit" class="btn btn-outline-dark">Submit</button>
-    <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
-</form>
+<div class="col-sm-12">
+  <div class="card border-dark mb-3">
+    <!-- <div class="card-header">Check-in a book!</div> -->
+    <div class="card-body text-dark">
+        <h3>Check in a book!</h3>
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-outline-dark">Submit</button>
+            <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+        </form>
+    </div>
+  </div>
+</div>
 {% endblock %}

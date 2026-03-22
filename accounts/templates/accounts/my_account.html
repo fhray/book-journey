@@ -2,42 +2,49 @@
 {% block title %}My Account{% endblock %}
 
 {% block content %}
-<h3>{{ user.username }}</h3>
+<div class="d-inline-flex">
+  <div class="card border-dark mb-3">
+    <div class="card-body text-dark">
+        <h3>{{ user.username }}</h3>
+        <p align="left"><b>Home country:</b> {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
+        <form method="post">
+            {% csrf_token %}
 
+            <label for="{{ form.about_me.id_for_label }}">
+                <b>About me:</b>
+            </label><br>
+        <table>
+            <th>
+            {{ form.about_me }}
 
-<form action="{% url 'logout' %}" method="post"></form>
-<p align="left"><b>Home country:</b> {{ user.home_country.name }} <img src="{{ home_country_flag_path }}" alt="Country Flag" width="20" height="15"> <br/>
-<form method="post">
-    {% csrf_token %}
+            {% if form.about_me.errors %}
+                <div class="error">
+                    {{ form.about_me.errors }}
+                </div>
+            {% endif %}
+            </th>
+            <th>
+            <button type="submit" class="btn btn-outline-dark">Save changes</button>
+            </th>
+            </table>
+        </form>
 
-    <label for="{{ form.about_me.id_for_label }}">
-        <b>About me:</b>
-    </label><br>
-
-    {{ form.about_me }}
-
-    {% if form.about_me.errors %}
-        <div class="error">
-            {{ form.about_me.errors }}
-        </div>
-    {% endif %}
-
-    <button type="submit" class="btn btn-outline-dark">Save changes</button>
-</form>
-
-<b>Books created:</b> {{ user.number_of_books_created }} <br/>
-<b>Books read:</b> {{ user.number_of_books_reading }}
-</p>
-<table>
-    <th>
-        <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
-    </th>
-    <th>
-        <a href="{% url 'password_change' %}"><button type="button" class="btn btn-outline-dark">Change Password</button></a>
-    </th>
-    <th>
-        {% csrf_token %}
-        <a href="/accounts/delete"><button type="button" class="btn btn-outline-dark">Delete my account</button></a>
-    </th>
-</table>
+        <b>Books created:</b> {{ user.number_of_books_created }} <br/>
+        <b>Books read:</b> {{ user.number_of_books_reading }}
+        </p>
+        <table>
+            <th>
+                <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+            </th>
+            <th>
+                <a href="{% url 'password_change' %}"><button type="button" class="btn btn-outline-dark">Change Password</button></a>
+            </th>
+            <th>
+                {% csrf_token %}
+                <a href="/accounts/delete"><button type="button" class="btn btn-outline-dark">Delete my account</button></a>
+            </th>
+        </table>
+    </div>
+  </div>
+</div>
 {% endblock %}
