@@ -2,11 +2,9 @@ import random
 
 from django.contrib.gis.geos import Point
 from django.utils import timezone
-from geopy import Location
 
 from accounts.models import User
 
-from .geo import get_town_and_country_str
 from .models import Book, CheckIn
 
 

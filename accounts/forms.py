@@ -1,7 +1,11 @@
+import re
+
 from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django_countries.fields import CountryField
+
+from books.logic import load_words
 
 User = get_user_model()
 
@@ -31,7 +35,25 @@ class CustomUserCreationForm(UserCreationForm):
         email = cleaned_data.get("email")
         if email and User.objects.filter(email=email).exists():
             self.add_error("email", "A user with that email already exists.")
+        username = cleaned_data.get("username")
+        if len(username) > 50 or len(username) < 3:
+            self.add_error("username", "Username must be between 3 and 50 characters.")
+        if username and any(char in username for char in [" ", ";", ",", "\\", ":", '"', "'", "|", "@"]):
+            self.add_error("username", "Username contains invalid characters.")
+        if username and User.objects.filter(username=username).exists():
+            self.add_error("username", "A user with that username already exists.")
+        if self.username_contains_bad_word(username):
+            self.add_error("username", "Username contains inappropriate language.")
         return cleaned_data
+
+    def username_contains_bad_word(self, username):
+        bad_words = load_words("resources/bad_words.txt")
+        substrings = re.split(r"[- _ . - + * #]+", username.lower())  # split using multiple delimiters
+        for s in substrings:
+            if len(s) > 1:
+                if any(bad_word == s for bad_word in bad_words):
+                    return True
+        return False
 
 
 User = get_user_model()
