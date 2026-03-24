@@ -1,6 +1,9 @@
+from django.contrib.gis.geos import Point
 from django.test import TestCase
 
 from accounts.forms import CustomUserCreationForm
+from books.logic import add_reader_to_book
+from books.models import Book, CheckIn
 
 from .models import User
 
@@ -47,3 +50,37 @@ class UserModelTests(TestCase):
         form = CustomUserCreationForm(data=form_data)
         self.assertFalse(form.is_valid())
         self.assertIn("username", form.errors)
+
+
+class UserPropertyTests(TestCase):
+    def test_my_books_distance(self):
+        user = User.objects.create_user(username="testuser2", password="bcz5e$wsw", email="testuser2@example.com")
+        book1 = Book.objects.create(codename="Book1", title="Book 1", author="Author 1", created_by=user)
+        book2 = Book.objects.create(codename="Book2", title="Book 2", author="Author 2", created_by=user)
+        CheckIn.objects.create(book=book1, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book2, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        self.assertEqual(user.distance_travelled_by_my_books_km, 0.0)
+        CheckIn.objects.create(book=book1, checkin_time="2024-01-15T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
+        CheckIn.objects.create(book=book2, checkin_time="2024-01-15T10:00:00Z", location=Point(13.7372, 51.05), location_name="Dresden")
+        self.assertAlmostEqual(user.distance_travelled_by_my_books_km, 165 + 879, delta=5)
+        user3 = User.objects.create_user(username="testuser3", password="bcz5e$wsw", email="bla")  # unrelated user
+        book3 = Book.objects.create(codename="Book3", title="Book 3", author="Author 3", created_by=user3)
+        add_reader_to_book(book3, user)
+        CheckIn.objects.create(book=book3, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book3, checkin_time="2024-01-15T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
+        self.assertAlmostEqual(user.distance_travelled_by_my_books_km, 165 + 879, delta=5)  # still the same distance
+
+    def test_books_i_read_distance(self):
+        user = User.objects.create_user(username="testuser2", password="bcz5e$wsw", email="testuser2@example.com")
+        book1 = Book.objects.create(codename="Book1", title="Book 1", author="Author 1", created_by=user)
+        book2 = Book.objects.create(codename="Book2", title="Book 2", author="Author 2", created_by=user)
+        CheckIn.objects.create(book=book1, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book2, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book1, checkin_time="2024-01-15T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
+        CheckIn.objects.create(book=book2, checkin_time="2024-01-15T10:00:00Z", location=Point(13.7372, 51.05), location_name="Dresden")
+        user3 = User.objects.create_user(username="testuser3", password="bcz5e$wsw", email="bla")  # unrelated user
+        book3 = Book.objects.create(codename="Book3", title="Book 3", author="Author 3", created_by=user3)
+        add_reader_to_book(book3, user)
+        CheckIn.objects.create(book=book3, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book3, checkin_time="2024-01-15T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
+        self.assertAlmostEqual(user.distance_travelled_by_books_i_read, 879, delta=1)  # only the distance of book3

@@ -29,8 +29,11 @@
             </table>
         </form>
 
-        <b>Books created:</b> {{ user.number_of_books_created }} <br/>
-        <b>Books read:</b> {{ user.number_of_books_reading }}
+        Books created:</b> <b>{{ user.number_of_books_created }}</b> <br/>
+        Books read: <b>{{ user.number_of_books_reading }} </b><br/>
+        Total check-ins made: <b>{{ user.number_of_checkins }} </b><br/>
+        Total distance travelled by my books: <b>{{ user.distance_travelled_by_my_books_km }} km</b><br/>
+        Total distance travelled by books I read: <b>{{ user.distance_travelled_by_books_i_read }} km</b>
         </p>
         <table>
             <th>

@@ -37,3 +37,19 @@ class User(AbstractUser):
         if not self.home_country:
             return None
         return self.home_country.flag
+
+    @property
+    def distance_travelled_by_my_books_km(self) -> float:
+        """Calculate the total distance travelled by all books created by the user."""
+        total_distance = 0.0
+        for book in self.created_by.all():
+            total_distance += book.distance_travelled_km
+        return round(total_distance)
+
+    @property
+    def distance_travelled_by_books_i_read(self) -> float:
+        """Calculate the total distance travelled by all books the user is reading."""
+        total_distance = 0.0
+        for book in self.readers.all():
+            total_distance += book.distance_travelled_km
+        return round(total_distance)

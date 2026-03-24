@@ -12,7 +12,9 @@
         About me: <i>{{ user.about_me|linebreaksbr }} </i><br/><br/>
         Books created: {{ user.number_of_books_created }} <br/>
         Books read: {{ user.number_of_books_reading }} <br/>
-        Total check-ins made: {{ user.number_of_checkins }}
+        Total check-ins made: {{ user.number_of_checkins }} <br/>
+        Total distance travelled by my books: {{ user.distance_travelled_by_my_books_km }} km <br/>
+        Total distance travelled by books I read: {{ user.distance_travelled_by_books_i_read }} km
         </p>
             {% csrf_token %}
             <form action="/books" method="get">
