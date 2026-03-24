@@ -13,6 +13,7 @@
   <script src="https://unpkg.com/maplibre-gl@^5.17.0/dist/maplibre-gl.js"></script>
   <link href="https://unpkg.com/maplibre-gl@^5.17.0/dist/maplibre-gl.css" rel="stylesheet" />
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="shortcut icon" type="image/png" href="{% static 'images/favicon.ico' %}">
 
   {% block extra_head %}{% endblock %}
 </head>
@@ -22,7 +23,10 @@
 
     <!-- Brand -->
     <a class="navbar-brand" href="{% url 'books:index' %}">
-      BookJourney
+      <div class="navbar-logo">
+        <img src="{% static 'images/favicon.png' %}" width="60" height="60" class="d-inline-block align-top" alt="">
+        <span>BookJourney</span>
+      </div>
     </a>
 
     <!-- Hamburger (mobile only) -->
