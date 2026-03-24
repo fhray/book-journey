@@ -85,7 +85,14 @@ class Book(models.Model):
         return latest_checkin
 
     @property
-    def latest_checkin_date(self, format="%d.%m.%Y") -> str:
+    def latest_checkin_date(self):
+        latest_checkin = self.checkins.order_by("-checkin_time").first()
+        if not latest_checkin:
+            return None
+        return latest_checkin.checkin_date
+
+    @property
+    def latest_checkin_date_str(self, format="%d.%m.%Y") -> str:
         latest_checkin = self.checkins.order_by("-checkin_time").first()
         if not latest_checkin:
             return "-"

@@ -15,6 +15,7 @@ from .logic import (
     create_checkin_by_user,
     create_new_book,
     get_last_known_location_str,
+    get_latest_locations_dict_for_books,
     set_book_owner,
 )
 from .models import Book
@@ -98,6 +99,7 @@ class IndexView(generic.TemplateView):
                 books = Book.objects.all()
             else:
                 books = Book.objects.filter(Q(created_by=user) | Q(readers=user)).distinct()
+            context["locations"] = get_latest_locations_dict_for_books(books)
             context["books"] = books
         else:
             form = GetBookForm()
@@ -397,14 +399,7 @@ def delete_book(request, pk):
 
 def view_all_books(request):
     all_books = Book.objects.all()
-    all_current_locations = [book.current_location.location for book in all_books if book.current_location is not None]
-    context_data = [
-        {
-            "lon": location.x,
-            "lat": location.y,
-        }
-        for location in all_current_locations
-    ]
+    context_data = get_latest_locations_dict_for_books(all_books, including_book_info=False)
     return render(request, "books/view_all_books.html", {"locations": context_data})
 
 

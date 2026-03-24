@@ -6,6 +6,14 @@
 
 {% block content %}
 
+<style>
+  #map {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    height:50vh; 
+  }
+</style>
+
 {% if logged_in %}
 {% if msg %}
     <p>{{ msg }}</p>
@@ -32,7 +40,7 @@
                 <td><a href="/books/{{ book.codename }}/">{{ book.title }}</a></td>
                 <td>{{ book.author }}</td>
                 <td>{{ book.current_location_str }}</td>
-                <td>{{ book.latest_checkin_date }}</td>
+                <td>{{ book.latest_checkin_date_str }}</td>
                 <td>{{ book.total_checkins }}</td>
                 <td> {% if book.owner_username != user.username %}<a href="/accounts/user/{{ book.owner_username }}/">{{ book.owner_username }}</a>{% else %} Me {% endif %}</td>
             </tr>
@@ -58,6 +66,13 @@
     </div> 
 </div>
 </div>
+{% if books %}
+<div class="col-sm-12">
+<div class="card border-dark mb-3">
+    <div id="map"></div>
+</div>
+</div>
+{% endif %}
     
 {% else %}
     <!-- <h2>Welcome to Book Journey!</h2> -->
@@ -89,4 +104,6 @@
     
     
 {% endif %}
+{{ locations|json_script:"markers-data" }}
+<script type="text/javascript" src="{% static 'books/js/index_map.js' %}"></script>
 {% endblock %}
