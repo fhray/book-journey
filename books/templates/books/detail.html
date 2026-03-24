@@ -28,65 +28,72 @@
   {{ map_boundaries|json_script:"map-boundaries" }}
   <script type="text/javascript" src="{% static 'books/js/detail.js' %}"></script>
 {% endblock %}
-    <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
-    <div class='container-details'>
-        <div class="details-text">
-            {% if is_owner %}
-                <p>You are the owner of this book.<br>
-                The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</p>
-            {% endif %}
-            {% if is_reader %}
-                <p>The owner of this book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
-                The book's codename is <b>{{ book.codename }}</b>.</p>
-            {% endif %}
-            <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> in total.</p>
-        </div>
-        <div class="map-container">
-            <div id="map" style="height: 200px; border-radius: 15px;"></div>
-        </div>
-    </div>
-    <h3>Check-ins:</h3>
-    {% if checkins_reversed|length == 0 %}
-        <p>No check-ins yet.</p>
-    {% else %}
 
-    <div class="accordion" id="checkinAccordion">
-        {% for checkin in checkins_reversed %}
-            <div class="accordion-item">
-                <h2 class="accordion-header">
-                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="panelsStayOpen-collapse{{ forloop.counter }}">
-                    <b>{{ checkin.location_name }}</b> &nbsp;on {{ checkin.checkin_time.date }}
-                </button>
-                </h2>
-                <div id="panelsStayOpen-collapse{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
-                <div class="accordion-body">
-                    Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a></b> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"> {% else %}Anonymous{% endif %}</b>
-                    {% if checkin.notes %} with the following note: {% endif %} <br>
-                    {% if checkin.notes %}<i>"{{ checkin.notes|linebreaksbr }}"</i> {%else %}<i>No note</i>{% endif %}
-                </div>
-                </div>
+<div class="col-sm-12">
+  <div class="card border-dark mb-3">
+    <div class="card-body text-dark">
+        <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
+        <div class='container-details'>
+            <div class="details-text">
+                {% if is_owner %}
+                    <p>You are the owner of this book.<br>
+                    The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</p>
+                {% endif %}
+                {% if is_reader %}
+                    <p>The owner of this book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
+                    The book's codename is <b>{{ book.codename }}</b>.</p>
+                {% endif %}
+                <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> in total.</p>
             </div>
-        {% endfor %}
+            <div class="map-container">
+                <div id="map" style="height: 200px; border-radius: 15px;"></div>
+            </div>
+        </div>
+        <h3>Check-ins:</h3>
+        {% if checkins_reversed|length == 0 %}
+            <p>No check-ins yet.</p>
+        {% else %}
+
+        <div class="accordion" id="checkinAccordion">
+            {% for checkin in checkins_reversed %}
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#panelsStayOpen-collapse{{ forloop.counter }}" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="panelsStayOpen-collapse{{ forloop.counter }}">
+                        <b>{{ checkin.location_name }}</b> &nbsp;on {{ checkin.checkin_time.date }}
+                    </button>
+                    </h2>
+                    <div id="panelsStayOpen-collapse{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}">
+                    <div class="accordion-body">
+                        Checked in by <b>{% if checkin.by_user %}<a href="/accounts/user/{{ checkin.by_user.username }}/">{{ checkin.by_user.username }}</a></b> from <img src="{{ checkin.by_user.get_country_flag }}" alt="Country Flag" width="20" height="15"> {% else %}Anonymous{% endif %}</b>
+                        {% if checkin.notes %} with the following note: {% endif %} <br>
+                        {% if checkin.notes %}<i>"{{ checkin.notes|linebreaksbr }}"</i> {%else %}<i>No note</i>{% endif %}
+                    </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <table class="mt-3 button-table">
+            <th>
+                <a href="/books/{{ book.codename }}/checkin"><button type="button" class="btn btn-outline-dark">Check-in at a new location</button></a>
+            </th>
+            <th>
+                {% csrf_token %}
+                <a href="/books/{{ book.codename }}/unfollow"><button type="button" class="btn btn-outline-dark">Unfollow this book</button></a>
+            </th>
+        {% if is_owner %}
+            <th>
+            {% csrf_token %}
+                <a href="/books/{{ book.codename }}/delete"><button type="button" class="btn btn-outline-dark">Delete this book</button></a>
+            </th>
+        {% endif %}
+        <th>
+            <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+        </th>
+        </table>
     </div>
-    {% endif %}
-<table class="mt-3 button-table">
-    <th>
-        <a href="/books/{{ book.codename }}/checkin"><button type="button" class="btn btn-outline-dark">Check-in at a new location</button></a>
-    </th>
-    <th>
-        {% csrf_token %}
-        <a href="/books/{{ book.codename }}/unfollow"><button type="button" class="btn btn-outline-dark">Unfollow this book</button></a>
-    </th>
-{% if is_owner %}
-    <th>
-    {% csrf_token %}
-        <a href="/books/{{ book.codename }}/delete"><button type="button" class="btn btn-outline-dark">Delete this book</button></a>
-    </th>
-{% endif %}
-<th>
-    <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
-</th>
-</table>
+  </div>
+</div>
 
 {% endblock %}
 
