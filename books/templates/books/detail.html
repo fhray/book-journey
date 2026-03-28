@@ -34,17 +34,17 @@
         <div class="card border-dark h-100">
             <div class="card-body text-dark">
                 <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
-                    <div class="details-text">
-                        {% if is_owner %}
-                            <p>You are the owner of this book.<br>
-                            The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</p>
-                        {% endif %}
-                        {% if is_reader %}
-                            <p>The owner of this book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
-                            The book's codename is <b>{{ book.codename }}</b>.</p>
-                        {% endif %}
-                        <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> and been checked in <b>{{book.total_checkins}}</b> times.</p>
-                    </div>
+                <div class="details-text">
+                    {% if is_owner %}
+                        <p>You are the owner of this book.<br>
+                        The book's codename is <b>{{ book.codename }}</b>. Please note this in your book so that people who find it are able to check it in!</p>
+                    {% endif %}
+                    {% if is_reader %}
+                        <p>The owner of this book is <b><a href="/accounts/user/{{ owner }}/">{{ owner }}</a></b> from <img src="{{ owner_flag_path }}" alt="Country Flag" width="20" height="15">.<br>
+                        The book's codename is <b>{{ book.codename }}</b>.</p>
+                    {% endif %}
+                    <p>This book has travelled <b>{{ book.distance_travelled_km }} km</b> and been checked in <b>{{book.total_checkins}}</b> times.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -52,9 +52,9 @@
         <div class="card border-dark h-100">
             <div class="card-header">Location History</div>
             <div class="card-body text-dark">
-                    <div class="map-container">
-                        <div id="map" style="height: 200px; border-radius: 15px;"></div>
-                    </div>
+                <div class="map-container">
+                    <div id="map" style="height: 200px; border-radius: 15px;"></div>
+                </div>
             </div>
         </div>
     </div>
