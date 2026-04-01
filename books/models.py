@@ -138,7 +138,7 @@ class Book(models.Model):
                 dist_in_km = dist.km
                 total_distance += dist_in_km
             previous_checkin = checkin
-        return round(total_distance, 2)
+        return round(total_distance, None)
 
     list_of_readers.fget.short_description = "Readers"
 
