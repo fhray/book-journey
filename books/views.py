@@ -399,7 +399,7 @@ def delete_book(request, pk):
 
 def view_all_books(request):
     all_books = Book.objects.all()
-    context_data = get_latest_locations_dict_for_books(all_books, including_book_info=False)
+    context_data = get_latest_locations_dict_for_books(all_books, including_book_info=True)
     return render(request, "books/view_all_books.html", {"locations": context_data})
 
 
