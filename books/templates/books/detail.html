@@ -21,6 +21,16 @@
         flex-grow: 1;
         min-width: 66%;
     }
+    .card-bg::before {  
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("/../../static/books/images/book_card_background.png");
+        background-repeat: no-repeat;
+        background-size: 40%;
+        background-position: bottom right;
+        opacity: 0.2;
+    }
 </style>
 {% block extra_head %}
   {{ location_data|json_script:"markers-data" }}
@@ -31,7 +41,7 @@
 <div class="row g-3">
     <div class="col-sm-6">
         <div class="card border-dark h-100">
-            <div class="card-body text-dark">
+            <div class="card-body text-dark card-bg">
                 <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
                 <div class="details-text">
                     {% if is_owner %}
