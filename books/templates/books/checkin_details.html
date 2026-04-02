@@ -13,6 +13,9 @@
   }
 </style>
 <fieldset>
+<div class="col-sm-12">
+  <div class="card border-dark mb-3">
+    <div class="card-body text-dark overflow-auto">
     
     {% if latest_checkin %}
     <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
@@ -36,6 +39,9 @@
         <input type="hidden" name="confirmed_lat" value="">
         <input type="hidden" name="confirmed_lon" value="">
     </form>
+    </div>
+  </div>
+</div>
 </fieldset>
 
 {% if pending_location_name %}
