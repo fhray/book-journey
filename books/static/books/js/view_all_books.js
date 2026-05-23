@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new maplibregl.Marker({color: "#000000"})
       .setLngLat([m.lon, m.lat])
       .setPopup(
-        new maplibregl.Popup().setText(m.author +": "+ m.title)
+        new maplibregl.Popup().setHTML("<b>" + m.author + ": "+ m.title + "</b><br> (" + m.location_name + ")")
       )
       .addTo(map);
   });

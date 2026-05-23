@@ -128,7 +128,8 @@ def get_latest_locations_dict_for_books(books: list[Book], including_book_info: 
     for book in sorted_books:
         if book.current_location is not None:
             book_location = book.current_location.location
-            d = {"lon": book_location.x, "lat": book_location.y}
+            book_location_name = book.current_location.location_name
+            d = {"lon": book_location.x, "lat": book_location.y, "location_name": book_location_name}
             if including_book_info:
                 d["title"] = book.title
                 d["author"] = book.author
