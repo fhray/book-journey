@@ -8,22 +8,30 @@ urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
     path("login/", UserLoginView.as_view(), name="login"),
     path(
-        "password_change/",
-        auth_views.PasswordChangeView.as_view(success_url=reverse_lazy("books:index")),
-        name="password_change",
-    ),
-    path(
         "password_reset/",
         auth_views.PasswordResetView.as_view(
             template_name="accounts/password_reset.html",
-            success_url=reverse_lazy("accounts:password_reset_done"),
+            success_url=reverse_lazy("accounts:password_reset_sent"),
         ),
         name="password_reset",
     ),
     path(
-        "password_reset/done/",
-        auth_views.PasswordResetDoneView.as_view(template_name="accounts/password_reset_done.html"),
-        name="password_reset_done",
+        "password_reset_sent/",
+        auth_views.PasswordResetDoneView.as_view(template_name="accounts/password_reset_sent.html"),
+        name="password_reset_sent",
+    ),
+    path(
+        "reset/<uidb64>/<token>/",
+        auth_views.PasswordResetConfirmView.as_view(
+            template_name="accounts/password_reset_confirm.html",
+            success_url=reverse_lazy("accounts:password_reset_complete"),
+        ),
+        name="password_reset_confirm",
+    ),
+    path(
+        "password_reset_complete/",
+        auth_views.PasswordResetCompleteView.as_view(template_name="accounts/password_reset_complete.html"),
+        name="password_reset_complete",
     ),
     path("my_account/", MyAccountView.as_view(), name="my_account"),
     path("user/<str:username>/", UserDetailView.as_view(), name="user_detail"),
