@@ -162,7 +162,13 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_REDIRECT_URL = "/books/"  # where user is redirected after successful login
 LOGOUT_REDIRECT_URL = "/accounts/login/"  # where user is redirected after logout
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.resend.com"
+EMAIL_PORT = 587
+EMAIL_HOST_USER = os.getenv("RESEND_SMTP_USER")
+EMAIL_HOST_PASSWORD = os.getenv("RESEND_API_KEY")
+EMAIL_USE_TLS = True
+DEFAULT_FROM_EMAIL = os.getenv("NO_REPLY_FROM_EMAIL")
 
 AUTH_USER_MODEL = "accounts.User"
 
