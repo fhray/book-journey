@@ -5,6 +5,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views import generic
 
+from accounts.emails import send_emails_to_followers
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
 from .geo import find_location_by_name, get_map_boundaries, get_town_and_country_str
@@ -256,6 +257,7 @@ class CheckinDetailsView(generic.TemplateView):
                 if not book.user_is_reader_or_owner(user):
                     add_reader_to_book(book, user)
                 messages.success(request, "Check-in created successfully! Thanks for updating this book's location.")
+                send_emails_to_followers(book)
                 return redirect(f"/books/{book.codename}/")
             # get location from user input
             location_name = form.cleaned_data["location_name"]
@@ -349,6 +351,7 @@ def anonymous_checkin(request):
                 checkin = create_checkin_by_user(book, location, notes=notes, time=checkin_time, user=None)
                 print(f"Anonymous check-in created: {checkin}")
                 messages.success(request, "Check-in created successfully! Thanks for updating the book's location.")
+                send_emails_to_followers(book)
                 return render(request, "books/anonymous_checkin.html", {"success": True})
 
     else:
