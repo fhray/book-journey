@@ -14,6 +14,7 @@
                 <b>About me:</b>
             </label><br>
         <table>
+            <tr>
             <th>
             {{ form.about_me }}
 
@@ -26,7 +27,9 @@
             <th>
             <button type="submit" class="btn btn-outline-dark">Save changes</button>
             </th>
+            </tr>
             </table>
+        Receive Email notifications about check-ins: {{ form.receive_email_notifications }}
         </form>
 
         Books registered:</b> <b>{{ user.number_of_books_created }}</b> <br/>
