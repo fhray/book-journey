@@ -47,9 +47,13 @@ def get_town_and_country_str(location: Location) -> str | None:
     address = location.raw["address"]
     town = address.get("city") or address.get("town") or address.get("village") or ""
     country = address.get("country", "")
+    hamlet = address.get("hamlet", "")
+    county = address.get("county", "")
 
     if town and country:
         return f"{town}, {country}"
+    elif hamlet and county:
+        return f"{hamlet}, {county}, {country}"
     elif country:
         return country
     else:

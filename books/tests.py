@@ -1,11 +1,12 @@
 import zoneinfo
 from datetime import datetime
+from unittest.mock import MagicMock
 
 from django.contrib.gis.geos import Point
 from django.test import TestCase
 from django.utils import timezone
 
-from books.geo import calculate_distance
+from books.geo import calculate_distance, get_town_and_country_str
 from books.logic import check_valid_checkin_time
 
 from .models import Book, CheckIn
@@ -34,6 +35,26 @@ class GeoTests(TestCase):
         # 879.39 + 852.12 = 1731.51 km
         d = book.distance_travelled_km
         self.assertAlmostEqual(d, 1731.51, delta=5)
+
+    def test_location_name_str(self):
+        mock_location = MagicMock()
+        mock_location.raw = {"address": {"city": "Berlin", "country": "Germany"}}
+        result = get_town_and_country_str(mock_location)
+        self.assertEqual(result, "Berlin, Germany")
+        mock_location.raw = {"address": {"town": "Banff", "country": "Canada"}}
+        result = get_town_and_country_str(mock_location)
+        self.assertEqual(result, "Banff, Canada")
+        mock_location.raw = {
+            "address": {
+                "hamlet": "Torrington",  # GOPHER TOWN!
+                "county": "Kneehill County",
+                "state": "Alberta",
+                "postcode": "T0M 2B0",
+                "country": "Canada",
+            }
+        }
+        result = get_town_and_country_str(mock_location)
+        self.assertEqual(result, "Torrington, Kneehill County, Canada")
 
 
 class CheckInTests(TestCase):
