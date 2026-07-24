@@ -70,6 +70,9 @@ class Book(models.Model):
             return None
         return self.created_by.home_country.flag
 
+    def get_latest_checkin(self):
+        return self.checkins.order_by("-checkin_time").first()
+
     @property
     def current_location_str(self) -> str:
         latest_checkin = self.checkins.order_by("-checkin_time").first()

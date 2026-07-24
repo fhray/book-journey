@@ -64,12 +64,18 @@ User = get_user_model()
 class AboutMeForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ["about_me"]
+        fields = ["about_me", "receive_email_notifications"]
         widgets = {
             "about_me": forms.Textarea(
                 attrs={
                     "rows": 4,
                     "cols": 80,
                 }
-            )
+            ),
+            "receive_email_notifications": forms.CheckboxInput(
+                attrs={
+                    "class": "form-check-input",
+                    "role": "switch",
+                }
+            ),
         }

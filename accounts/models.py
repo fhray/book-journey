@@ -12,6 +12,7 @@ class User(AbstractUser):
     )
     home_country = CountryField()
     about_me = models.TextField(blank=True, null=True)
+    receive_email_notifications = models.BooleanField(default=True)
 
     def __str__(self):
         return self.username

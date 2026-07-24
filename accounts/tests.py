@@ -1,6 +1,7 @@
 from django.contrib.gis.geos import Point
 from django.test import TestCase
 
+from accounts.emails import EmailService
 from accounts.forms import CustomUserCreationForm
 from books.logic import add_reader_to_book
 from books.models import Book, CheckIn
@@ -84,3 +85,24 @@ class UserPropertyTests(TestCase):
         CheckIn.objects.create(book=book3, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
         CheckIn.objects.create(book=book3, checkin_time="2024-01-15T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
         self.assertAlmostEqual(user.distance_travelled_by_books_i_read, 879, delta=1)  # only the distance of book3
+
+
+class EmailTests(TestCase):
+    def test_get_recipients(self):
+        user1 = User.objects.create_user(username="user1", password="bcz5e$wsw", email="user1@example.com")
+        user2 = User.objects.create_user(username="user2", password="bcz5e$wsw", email="user2@example.com")
+        user3 = User.objects.create_user(username="user3", password="bcz5e$wsw", email="user3@example.com")
+        book = Book.objects.create(codename="Book1", title="Book 1", author="Author 1", created_by=user1)
+        email_service = EmailService(book.id)
+        recipients = email_service.get_recipients(user1)  # check-in by owner, should not receive email
+        self.assertNotIn(user1, recipients)
+        self.assertNotIn(user2, recipients)
+        add_reader_to_book(book, user2)
+        recipients = email_service.get_recipients(None)  # anonymous checkin
+        self.assertIn(user1, recipients)
+        self.assertIn(user2, recipients)
+        add_reader_to_book(book, user3)
+        recipients = email_service.get_recipients(user2)  # check-in by user2
+        self.assertIn(user1, recipients)
+        self.assertNotIn(user2, recipients)
+        self.assertIn(user3, recipients)
