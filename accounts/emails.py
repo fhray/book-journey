@@ -46,4 +46,5 @@ def notify_followers_about_checkin(book: Book):
     latest_checkin = book.get_latest_checkin()
     recipients = email_service.get_recipients(latest_checkin.by_user)
     for recipient in recipients:
-        email_service.create_checkin_notification_email(recipient, latest_checkin.location_name)
+        if recipient.receive_email_notifications:
+            email_service.create_checkin_notification_email(recipient, latest_checkin.location_name)
