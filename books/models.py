@@ -14,6 +14,7 @@ class Book(models.Model):
     author = models.CharField(max_length=200, blank=False, null=False)
     language = models.CharField(max_length=50, blank=True, null=True)
     pub_year = models.IntegerField("year published", blank=True, null=True)
+    isbn_10 = models.CharField("ISBN-10", max_length=10, blank=True, null=True)
 
     created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name="created_by", blank=True, null=True)
     readers = models.ManyToManyField(User, related_name="readers", blank=True)
