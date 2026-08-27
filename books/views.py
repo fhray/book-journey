@@ -149,8 +149,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context["owner"] = book.get_owner_username() or "Unknown"
         context["owner_flag_path"] = book.get_owner_country_flag() or ""
         context["checkins_reversed"] = book.checkins.order_by("-checkin_time")
-        book_isbn = "0440339367"  # TODO get real ISBN
-        context["book_cover_url"] = get_book_cover_image_url(book_isbn)
+        context["book_cover_url"] = get_book_cover_image_url(book.isbn_10) if book.isbn_10 else ""
         return context
 
 
