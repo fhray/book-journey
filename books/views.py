@@ -11,6 +11,7 @@ from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 from .cover_crawler import get_book_cover_image_url
 from .geo import find_location_by_name, get_map_boundaries, get_town_and_country_str
 from .logic import (
+    add_isbn_to_book,
     add_reader_to_book,
     check_valid_checkin_time,
     create_anonymous_checkin,
@@ -168,6 +169,7 @@ def new_book(request):
             pub_year = form.cleaned_data.get("pub_year") if form.cleaned_data.get("pub_year") else None
             new_book = create_new_book(title=title, author=author, language=language, pub_year=pub_year)
             set_book_owner(new_book, user)
+            add_isbn_to_book(new_book)
             messages.success(request, f"Book '{new_book.title}' created successfully!")
             return redirect("/books/" + str(new_book.codename) + "/checkin")  # Redirect to check-in after successful POST
 

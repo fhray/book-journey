@@ -1,5 +1,7 @@
+import os
 import random
 
+import requests
 from django.contrib.gis.geos import Point
 from django.utils import timezone
 
@@ -135,3 +137,26 @@ def get_latest_locations_dict_for_books(books: list[Book], including_book_info: 
                 d["author"] = book.author
             location_data.append(d)
     return location_data
+
+
+def add_isbn_to_book(book: Book) -> str | None:
+    """Find the ISBN-10 for a book using the Google Books API."""
+
+    query = f"{book.title} {book.author}"
+    api_key = os.getenv("GOOGLE_BOOKS_API_KEY")
+    url = f"https://www.googleapis.com/books/v1/volumes?q={query}&key={api_key}"
+
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = response.json()
+        if "items" in data and len(data["items"]) > 0:
+            volume_info = data["items"][0]["volumeInfo"]
+            if "industryIdentifiers" in volume_info:
+                for identifier in volume_info["industryIdentifiers"]:
+                    if identifier["type"] == "ISBN_10":
+                        isbn_10 = identifier["identifier"]
+                        book.isbn_10 = isbn_10
+                        book.save()
+                        print(f"Found ISBN-10 for '{book.title}': {isbn_10}")
+                        return
+    print(f"No ISBN-10 found for {book.author} - '{book.title}'")
