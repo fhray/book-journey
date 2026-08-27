@@ -66,10 +66,9 @@
         </div>
     </div>
     <div class="col-sm-2">
-        <div class="card border-dark h-100">
-            <div class="card-body text-dark">
-                <img src="{{ book_cover_url }}" alt="Book Cover for {{ book.title }} by {{ book.author }}" class="img-fluid">
-            </div>
+        <div class="card h-100">
+            <img src="{{ book_cover_url }}" alt="Book Cover for {{ book.title }} by {{ book.author }}" 
+                class="card-img h-100" style="object-fit: cover;">
         </div>
     </div>
     <div class="col-sm-12">
