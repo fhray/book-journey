@@ -8,6 +8,7 @@ from django.views import generic
 from accounts.emails import notify_followers_about_checkin
 from books.forms import AnonymousCheckinForm, BookForm, CheckInForm, GetBookForm
 
+from .cover_crawler import get_book_cover_image_url
 from .geo import find_location_by_name, get_map_boundaries, get_town_and_country_str
 from .logic import (
     add_reader_to_book,
@@ -148,6 +149,8 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context["owner"] = book.get_owner_username() or "Unknown"
         context["owner_flag_path"] = book.get_owner_country_flag() or ""
         context["checkins_reversed"] = book.checkins.order_by("-checkin_time")
+        book_isbn = "0440339367"  # TODO get real ISBN
+        context["book_cover_url"] = get_book_cover_image_url(book_isbn)
         return context
 
 
