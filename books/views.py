@@ -140,7 +140,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
                     "lon": checkin.location.x,
                     "lat": checkin.location.y,
                     "name": checkin.location_name,
-                    "date": checkin.checkin_time.date(),
+                    "date": checkin.checkin_time.date().strftime("%d %B %Y"),
                 }
                 for checkin in all_checkins
             ]
@@ -150,7 +150,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context["owner"] = book.get_owner_username() or "Unknown"
         context["owner_flag_path"] = book.get_owner_country_flag() or ""
         context["checkins_reversed"] = book.checkins.order_by("-checkin_time")
-        context["book_cover_url"] = get_book_cover_image_url_from_google_books(book.isbn_10) if book.isbn_10 else ""
+        context["book_cover_url"] = ""  # get_book_cover_image_url_from_google_books(book.isbn_10) if book.isbn_10 else ""
         context["col_card_class"] = (
             "col-sm-5" if context["book_cover_url"] else "col-sm-6"
         )  # size of other cards depends on if we have a book cover to show
