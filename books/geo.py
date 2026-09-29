@@ -77,12 +77,16 @@ def get_map_boundaries(points: list[Point]) -> tuple[Point, Point]:
     if not points:
         return None, None
 
-    min_lon = min(p.x for p in points) * 0.9
-    max_lon = max(p.x for p in points) * 1.1
-    min_lat = min(p.y for p in points) * 0.9
-    max_lat = max(p.y for p in points) * 1.1
+    min_lon = min(p.x for p in points)
+    max_lon = max(p.x for p in points)
+    min_lat = min(p.y for p in points)
+    max_lat = max(p.y for p in points)
 
-    return Point(min_lon, min_lat), Point(max_lon, max_lat)
+    bound_min_lon = 0.9 * min_lon if min_lon > 0 else 1.1 * min_lon
+    bound_max_lon = 1.1 * max_lon if max_lon > 0 else 0.9 * max_lon
+    bound_min_lat = 0.8 * min_lat if min_lat > 0 else 1.2 * min_lat
+    bound_max_lat = 1.2 * max_lat if max_lat > 0 else 0.8 * max_lat
+    return Point(bound_min_lon, bound_min_lat), Point(bound_max_lon, bound_max_lat)
 
 
 # Example usage

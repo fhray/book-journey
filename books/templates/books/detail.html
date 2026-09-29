@@ -39,7 +39,7 @@
 {% endblock %}
 
 <div class="row g-3">
-    <div class="col-sm-5">
+    <div class="{{ col_card_class }}">
         <div class="card border-dark h-100">
             <div class="card-body text-dark card-bg">
                 <legend><h2><b>{{ book.title }}</b> by <b> {{ book.author }}</b></h2></legend>
@@ -57,7 +57,7 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-5">
+    <div class="{{ col_card_class }}">
         <div class="card border-dark h-100 overflow-hidden">
             <div class="card-header">Location History</div>
                 <div class="map-container">
@@ -65,12 +65,14 @@
                 </div>
         </div>
     </div>
+    {% if book_cover_url %}
     <div class="col-sm-2">
         <div class="card h-100">
             <img src="{{ book_cover_url }}" alt="Book Cover for {{ book.title }} by {{ book.author }}" 
                 class="card-img h-100" style="object-fit: cover;">
         </div>
     </div>
+    {% endif %}
     <div class="col-sm-12">
         <div class="card border-dark">
             <div class="card-body text-dark">
