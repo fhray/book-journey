@@ -412,6 +412,7 @@ def delete_book(request, pk):
 def view_all_books(request):
     all_books = Book.objects.all()
     focused = request.GET.get("focused")  # to focus a specific book in the view (centered and popup active)
+    user = request.user
     context_data = {}
     if focused:
         try:
@@ -424,7 +425,18 @@ def view_all_books(request):
     else:
         context_data["books"] = get_latest_locations_dict_for_books(all_books, including_book_info=True, sort_by_latest_checkin=True)
     context_data["focused"] = focused
-    return render(request, "books/view_all_books.html", {"context_data": context_data})
+    most_travelled_books = []
+    if user.is_authenticated:
+        most_travelled_books = get_most_travelled_books(3)
+    return render(
+        request,
+        "books/view_all_books.html",
+        {
+            "context_data": context_data,
+            "most_travelled_books": most_travelled_books,
+            "logged_in": user.is_authenticated,
+        },
+    )
 
 
 def about(request):

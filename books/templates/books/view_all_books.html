@@ -24,6 +24,38 @@
     </div>
   </div>
 </div>
+{% if most_travelled_books %}
+<div class="col-sm-12">
+  <div class="card border-dark mb-3">
+    <div class="card-header">Top 3 most travelled books</div>
+                <div class="card-body text-dark">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Distance travelled</th>
+                            <th scope="col">Number of check-ins</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for book in most_travelled_books %}
+                            <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td><a href="/books/view_all?focused={{ forloop.counter }}">{{ book.title }}</a></td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.distance_travelled_km }} km</td>
+                            <td>{{ book.total_checkins }}</td>
+                            </tr>
+                            {% endfor %}             
+                        </tbody>
+                        </table>
+                </div>
+            </div>
+  </div>
+</div>
+{% endif %}
 {{ context_data|json_script:"context-data" }}
 <script type="text/javascript" src="{% static 'books/js/view_all_books.js' %}"></script>
 {% endblock %}
