@@ -160,3 +160,10 @@ def add_isbn_to_book(book: Book) -> str | None:
                         print(f"Found ISBN-10 for '{book.title}': {isbn_10}")
                         return
     print(f"No ISBN-10 found for {book.author} - '{book.title}'")
+
+
+def get_most_travelled_books(n: int) -> list[Book]:
+    """Get the n most travelled books based on the number of check-ins."""
+    all_books = Book.objects.all()
+    sorted_by_distance_travelled = sorted(all_books, key=lambda b: b.distance_travelled_km, reverse=True)
+    return sorted_by_distance_travelled[:n]

@@ -78,27 +78,54 @@
     <!-- <h2>Welcome to Book Journey!</h2> -->
     <div class="row">
         <div class="col-sm-6">
-        <div class="card border-dark mb-3">
-            <div class="card-header">Welcome to BookJourney!</div>
-            <div class="card-body text-dark">
-                <p class="card-text">Have you ever wondered where the books that you donated or left at book exchanges ended up? This site lets you follow your old books on their journey around the world! <br>
-            <a href="/books/about">How it works.</a></p>
-            <p class="card-text"><a href="/accounts/signup/">Create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+            <div class="card border-dark mb-3">
+                <div class="card-header">Welcome to BookJourney!</div>
+                <div class="card-body text-dark">
+                    <p class="card-text">Have you ever wondered where the books that you donated or left at book exchanges ended up? This site lets you follow your old books on their journey around the world! <br>
+                <a href="/books/about">How it works.</a></p>
+                <p class="card-text"><a href="/accounts/signup/">Create an account</a> or <a href="/accounts/login/">log in</a> to start following your own books' journeys around the world!</p>
+                </div>
             </div>
-        </div>
         </div>
         <div class="col-sm-6">
-        <div class="card border-dark mb-3">
-            <div class="card-header">Found a travelling book?</div>
-            <div class="card-body text-dark">
-                <p class="card-text">Update its current location in less than a minute (no registration needed). </p>
-                <form action="" method="get">
-                    {{ form|crispy }}
-                    <button type="submit" class="btn btn-outline-dark">Submit</button>
-                </form>
+            <div class="card border-dark mb-3">
+                <div class="card-header">Found a travelling book?</div>
+                <div class="card-body text-dark">
+                    <p class="card-text">Update its current location in less than a minute (no registration needed). </p>
+                    <form action="" method="get">
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-outline-dark">Submit</button>
+                    </form>
+
+                </div>
             </div>
-            
         </div>
+        <div class="col-sm-6">
+            <div class="card border-dark mb-3">
+                <div class="card-header">Top 3 most travelled books</div>
+                <div class="card-body text-dark">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Title</th>
+                            <th scope="col">Author</th>
+                            <th scope="col">Distance travelled</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for book in most_travelled_books %}
+                            <tr>
+                            <th scope="row">{{ forloop.counter }}</th>
+                            <td>{{ book.title }}</td>
+                            <td>{{ book.author }}</td>
+                            <td>{{ book.distance_travelled_km }} km</td>
+                            </tr>
+                            {% endfor %}             
+                        </tbody>
+                        </table>
+                </div>
+            </div>
         </div>
     </div>
     

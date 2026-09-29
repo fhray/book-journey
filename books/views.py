@@ -19,6 +19,7 @@ from .logic import (
     create_new_book,
     get_last_known_location_str,
     get_latest_locations_dict_for_books,
+    get_most_travelled_books,
     set_book_owner,
 )
 from .models import Book
@@ -107,6 +108,7 @@ class IndexView(generic.TemplateView):
         else:
             form = GetBookForm()
             context["form"] = form
+            context["most_travelled_books"] = get_most_travelled_books(3)
         return context
 
 
