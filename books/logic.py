@@ -122,12 +122,17 @@ def check_valid_checkin_time(book: Book, new_checkin_time: timezone.datetime) ->
     return True
 
 
-def get_latest_locations_dict_for_books(books: list[Book], including_book_info: bool = True) -> dict[str, str | None]:
-    """Returns a dictionary of books with their current location, sorted by their latest checkin date. Filters out books that were never checked in!"""
+def get_latest_locations_dict_for_books(
+    books: list[Book], including_book_info: bool = True, sort_by_latest_checkin: bool = False
+) -> list[dict[str, str | None]]:
+    """Returns a dictionary of books with their current location, sorted. Filters out books that were never checked in!"""
     location_data = []
     books_with_checkins = [book for book in books if book.current_location is not None]
-    sorted_books = sorted(books_with_checkins, key=lambda b: b.latest_checkin_date)
-    for book in sorted_books:
+    if sort_by_latest_checkin:
+        books_sorted = sorted(books_with_checkins, key=lambda b: b.latest_checkin_date)
+    else:
+        books_sorted = sorted(books_with_checkins, key=lambda b: b.distance_travelled_km, reverse=True)
+    for book in books_sorted:
         if book.current_location is not None:
             book_location = book.current_location.location
             book_location_name = book.current_location.location_name

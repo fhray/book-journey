@@ -411,8 +411,20 @@ def delete_book(request, pk):
 
 def view_all_books(request):
     all_books = Book.objects.all()
-    context_data = get_latest_locations_dict_for_books(all_books, including_book_info=True)
-    return render(request, "books/view_all_books.html", {"locations": context_data})
+    focused = request.GET.get("focused")  # to focus a specific book in the view (centered and popup active)
+    context_data = {}
+    if focused:
+        try:
+            focused = int(focused)
+            if focused < 1 or focused > len(all_books):
+                raise ValueError("Rank out of bounds")
+        except ValueError:
+            focused = ""
+        context_data["books"] = get_latest_locations_dict_for_books(all_books, including_book_info=True, sort_by_latest_checkin=False)
+    else:
+        context_data["books"] = get_latest_locations_dict_for_books(all_books, including_book_info=True, sort_by_latest_checkin=True)
+    context_data["focused"] = focused
+    return render(request, "books/view_all_books.html", {"context_data": context_data})
 
 
 def about(request):

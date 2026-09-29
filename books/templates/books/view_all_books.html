@@ -19,12 +19,11 @@
     <!-- <div class="card-header">All books across this site that are currently travelling the world!</div> -->
     <div class="card-body text-dark">
       <p>All books across this site that are currently travelling the world!</p>
-
       <div id="map"></div>
       <button type="button" onclick="toggleMapStyle()" class="btn btn-outline-dark">Switch globe/map view</button>
     </div>
   </div>
 </div>
-{{ locations|json_script:"markers-data" }}
+{{ context_data|json_script:"context-data" }}
 <script type="text/javascript" src="{% static 'books/js/view_all_books.js' %}"></script>
 {% endblock %}
