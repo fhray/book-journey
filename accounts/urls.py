@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path, reverse_lazy
 
-from .views import MyAccountView, SignUpView, UserDetailView, UserLoginView
+from .views import MyAccountView, PasswordChangeView, SignUpView, UserDetailView, UserLoginView
 
 app_name = "accounts"
 urlpatterns = [
@@ -35,6 +35,11 @@ urlpatterns = [
         "password_reset_complete/",
         auth_views.PasswordResetCompleteView.as_view(template_name="accounts/password_reset_complete.html"),
         name="password_reset_complete",
+    ),
+    path(
+        "password_change/",
+        PasswordChangeView.as_view(),
+        name="password_change",
     ),
     path("my_account/", MyAccountView.as_view(), name="my_account"),
     path("user/<str:username>/", UserDetailView.as_view(), name="user_detail"),

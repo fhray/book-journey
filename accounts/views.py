@@ -1,6 +1,8 @@
 from django.contrib import messages
+from django.contrib.auth import views as auth_views
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
+from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views import generic
@@ -25,6 +27,12 @@ class PasswordResetView(generic.TemplateView):
 
 class PasswordResetDoneView(generic.TemplateView):
     template_name = "accounts/password_reset_done.html"
+
+
+class PasswordChangeView(SuccessMessageMixin, auth_views.PasswordChangeView):
+    template_name = "accounts/password_change.html"
+    success_url = reverse_lazy("books:index")
+    success_message = "Password changed successfully!"
 
 
 class MyAccountView(generic.TemplateView):
