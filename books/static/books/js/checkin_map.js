@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (modalElement) {
         map2 = new maplibregl.Map({
             container: 'map2',
-            style: 'https://demotiles.maplibre.org/style.json',
+            style: 'https://tiles.openfreemap.org/styles/bright',
             center: [pending_lon, pending_lat],
             zoom: 2,
             renderWorldCopies: false,

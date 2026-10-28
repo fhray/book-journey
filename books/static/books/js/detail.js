@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   let map = new maplibregl.Map({
       container: 'map',
-      style: 'https://demotiles.maplibre.org/style.json',
+      style: 'https://tiles.openfreemap.org/styles/bright',
       zoom: 2,
       renderWorldCopies: false,
     });
