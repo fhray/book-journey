@@ -19,7 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderWorldCopies: false,
     });
   markers.forEach(m => {
-    let newMarker = new maplibregl.Marker({color: "#000000"})
+    const el = document.createElement('div');
+    el.className = 'book-marker';
+    el.textContent = '📕'; // or '📚' / '📕'
+    let newMarker = new maplibregl.Marker({ element: el, anchor: 'top' })
       .setLngLat([m.lon, m.lat])
       .setPopup(
         new maplibregl.Popup().setHTML("<b>" + m.author + ": "+ m.title + "</b><br> (" + m.location_name + ")")
@@ -36,6 +39,6 @@ function toggleMapStyle() {
   mapVar = !mapVar;
   const newStyle = mapVar 
     ? 'https://demotiles.maplibre.org/globe.json' 
-    : 'https://demotiles.maplibre.org/style.json';
+    : 'https://tiles.openfreemap.org/styles/bright';
   map.setStyle(newStyle);
 }
