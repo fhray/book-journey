@@ -39,7 +39,7 @@ class CheckInForm(forms.Form):
 
 
 class GetBookForm(forms.Form):
-    codename = forms.CharField(label="Just provide the codename that is noted in the book.", max_length=50)
+    codename = forms.CharField(label="Simply look it up via the codename that is noted in the book.", max_length=50)
     # step = forms.CharField(widget=forms.HiddenInput(), initial="get_book")
 
 

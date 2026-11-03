@@ -135,6 +135,7 @@ class DetailView(generic.DetailView, LoginRequiredMixin):
         context["map_boundaries"] = {"min_lon": -180, "min_lat": -90, "max_lon": 180, "max_lat": 90}
         context["location_data"] = []
         if all_checkins:
+            all_checkins = sorted(all_checkins, key=lambda c: c.checkin_time)
             min_bound, max_bound = get_map_boundaries([checkin.location for checkin in all_checkins if checkin.location is not None])
             context["map_boundaries"] = {"min_lon": min_bound.x, "min_lat": min_bound.y, "max_lon": max_bound.x, "max_lat": max_bound.y}
             location_data = [

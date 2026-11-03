@@ -4,11 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const markers = JSON.parse(
     document.getElementById('markers-data').textContent
   );
-  console.log("markers", markers)
   last_marker = markers[markers.length - 1];
   map = new maplibregl.Map({
       container: 'map',
-      style: 'https://tiles.openfreemap.org/styles/bright',
+      style: 'https://styles.maptoolkit.org/light.json',
       center: [last_marker.lon, last_marker.lat],
       zoom: 2,
       renderWorldCopies: false,

@@ -39,6 +39,6 @@ function toggleMapStyle() {
   mapVar = !mapVar;
   const newStyle = mapVar 
     ? 'https://demotiles.maplibre.org/globe.json' 
-    : 'https://tiles.openfreemap.org/styles/bright';
+    : 'https://styles.maptoolkit.org/light.json';
   map.setStyle(newStyle);
 }
