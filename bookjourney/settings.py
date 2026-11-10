@@ -39,6 +39,8 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 # SECURE_SSL_REDIRECT = True
 
+SITE_ID = 1  # for sitemap.xml
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -51,6 +53,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.gis",
     "django_countries",
+    "django.contrib.sites",
+    "django.contrib.sitemaps",
     "books",
     "crispy_forms",
     "crispy_bootstrap5",
