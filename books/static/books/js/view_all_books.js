@@ -21,8 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   markers.forEach(m => {
     const el = document.createElement('div');
     el.className = 'book-marker';
-    el.textContent = '📕'; // or '📚' / '📕'
-    let newMarker = new maplibregl.Marker({ element: el, anchor: 'top' })
+    let newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([m.lon, m.lat])
       .setPopup(
         new maplibregl.Popup().setHTML("<b>" + m.author + ": "+ m.title + "</b><br> (" + m.location_name + ")")
