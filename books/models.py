@@ -144,6 +144,11 @@ class Book(models.Model):
             previous_checkin = checkin
         return round(total_distance, None)
 
+    def get_location_history(self) -> list[tuple[float, float]]:
+        """Get the location history of a book as a list of (latitude, longitude) tuples."""
+        checkins = self.checkins.order_by("checkin_time")
+        return [(checkin.location.y, checkin.location.x) for checkin in checkins]
+
     list_of_readers.fget.short_description = "Readers"
 
 

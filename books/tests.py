@@ -70,3 +70,16 @@ class CheckInTests(TestCase):
         self.assertFalse(check_valid_checkin_time(book, d2))  # earlier than last check
         future_dt = timezone.now() + timezone.timedelta(seconds=10)
         self.assertFalse(check_valid_checkin_time(book, future_dt))  # later than last check but in the future
+
+    def test_location_history_of_book(self):
+        book = Book.objects.create(codename="TestBook3", title="Test Book 3", author="Author")
+        CheckIn.objects.create(book=book, checkin_time="2024-01-01T10:00:00Z", location=Point(13.4050, 52.5200), location_name="Berlin")
+        CheckIn.objects.create(book=book, checkin_time="2024-01-02T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
+        CheckIn.objects.create(book=book, checkin_time="2024-01-03T10:00:00Z", location=Point(13.7372, 51.05), location_name="Dresden")
+        history = book.get_location_history()
+        expected_history = [
+            (52.5200, 13.4050),  # Berlin
+            (48.8566, 2.3522),  # Paris
+            (51.05, 13.7372),  # Dresden
+        ]
+        self.assertEqual(history, expected_history)

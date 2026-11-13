@@ -136,7 +136,8 @@ def get_latest_locations_dict_for_books(
         if book.current_location is not None:
             book_location = book.current_location.location
             book_location_name = book.current_location.location_name
-            d = {"lon": book_location.x, "lat": book_location.y, "location_name": book_location_name}
+            location_history = book.get_location_history()
+            d = {"lon": book_location.x, "lat": book_location.y, "location_name": book_location_name, "location_history": location_history}
             if including_book_info:
                 d["title"] = book.title
                 d["author"] = book.author
