@@ -1,43 +1,150 @@
 let mapVar = true;
 let map;
+let activeBook = null;
+
+const EMPTY = { type: 'FeatureCollection', features: [] };
+const toCoord = p => [p.lat, p.lon]; // change if your history uses another shape
+
+function addHistoryLayers() {
+  // Reset state, since a new style starts without our source/layers
+  activeBook = null;
+
+  if (!map.getSource('history')) {
+    map.addSource('history', { type: 'geojson', data: EMPTY });
+  }
+
+  if (!map.hasImage('arrow')) {
+    const size = 24;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#e63946';
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(size - 4, size / 2);
+    ctx.lineTo(4, 4);
+    ctx.lineTo(8, size / 2);
+    ctx.lineTo(4, size - 4);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.fill();
+    map.addImage('arrow', ctx.getImageData(0, 0, size, size));
+  }
+
+  if (!map.getLayer('history-line')) {
+    map.addLayer({
+      id: 'history-line',
+      type: 'line',
+      source: 'history',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: { 'line-color': '#e63946', 'line-width': 3, 'line-opacity': 0.85 },
+    });
+  }
+
+  if (!map.getLayer('history-arrows')) {
+    map.addLayer({
+      id: 'history-arrows',
+      type: 'symbol',
+      source: 'history',
+      layout: {
+        'symbol-placement': 'line',
+        'symbol-spacing': 80,
+        'icon-image': 'arrow',
+        'icon-size': 0.7,
+        'icon-rotation-alignment': 'map',
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+    });
+  }
+}
+
+function clearLocationHistory() {
+  activeBook = null;
+  const src = map.getSource('history');
+  if (src) src.setData(EMPTY);
+}
+
+function toggleLocationHistory(book) {
+  if (activeBook === book) {
+    clearLocationHistory();
+    return;
+  }
+
+  const coords = []
+  book.location_history.forEach(b => {
+    coords.push([b[0], b[1]]);
+  })
+
+  if (coords.length < 2) {
+    clearLocationHistory();
+    return;
+  }
+  console.log("Coords for book:", coords);
+
+  activeBook = book;
+  map.getSource('history').setData({
+    type: 'Feature',
+    geometry: { type: 'LineString', coordinates: coords },
+  });
+}
+
+function toggleMapStyle() {
+  mapVar = !mapVar;
+  const newStyle = mapVar
+    ? 'https://demotiles.maplibre.org/globe.json'
+    : 'https://styles.maptoolkit.org/light.json';
+  map.setStyle(newStyle); // 'style.load' below re-adds the layers
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   const context = JSON.parse(
     document.getElementById('context-data').textContent
   );
-  let markers = context.books
-  let focused = context.focused ? parseInt(context.focused) : -1;
-  let focused_book = context.books[0]; // Default to the first book if no focused book is specified
+  const markers = context.books;
+  const focused = context.focused ? parseInt(context.focused) : -1;
+  let focused_book = markers[0];
   if (focused >= 1) {
-    focused_book = context.books[focused - 1];
+    focused_book = markers[focused - 1];
   }
+
   map = new maplibregl.Map({
-      container: 'map',
-      style: 'https://demotiles.maplibre.org/globe.json',
-      center: [focused_book.lon, focused_book.lat],
-      zoom: 3,
-      renderWorldCopies: false,
-    });
+    container: 'map',
+    style: 'https://demotiles.maplibre.org/globe.json',
+    center: [focused_book.lon, focused_book.lat],
+    zoom: 3,
+    renderWorldCopies: false,
+  });
+
+  map.addControl(new maplibregl.FullscreenControl());
+
+  // Runs on first load and after every setStyle()
+  map.on('style.load', addHistoryLayers);
+
+  // Clicking empty map clears the line
+  map.on('click', clearLocationHistory);
+
   markers.forEach(m => {
     const el = document.createElement('div');
     el.className = 'book-marker';
-    let newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
+    const newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([m.lon, m.lat])
       .setPopup(
-        new maplibregl.Popup().setHTML("<b>" + m.author + ": "+ m.title + "</b><br> (" + m.location_name + ")")
+        new maplibregl.Popup().setHTML(
+          '<b>' + m.author + ': ' + m.title + '</b><br> (' + m.location_name + ')'
+        )
       )
-      .addTo(map)
-    if(focused >= 1 && m === focused_book) {
-      newMarker.togglePopup(); // Open the popup by default for the focused book
-    }
-  });
-  map.addControl(new maplibregl.FullscreenControl());
-});
+      .addTo(map);
 
-function toggleMapStyle() {
-  mapVar = !mapVar;
-  const newStyle = mapVar 
-    ? 'https://demotiles.maplibre.org/globe.json' 
-    : 'https://styles.maptoolkit.org/light.json';
-  map.setStyle(newStyle);
-}
+    if (focused >= 1 && m === focused_book) {
+      newMarker.togglePopup();
+    }
+
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      toggleLocationHistory(m);
+      newMarker.togglePopup();
+    });
+  });
+});
