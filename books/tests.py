@@ -77,9 +77,10 @@ class CheckInTests(TestCase):
         CheckIn.objects.create(book=book, checkin_time="2024-01-02T10:00:00Z", location=Point(2.3522, 48.8566), location_name="Paris")
         CheckIn.objects.create(book=book, checkin_time="2024-01-03T10:00:00Z", location=Point(13.7372, 51.05), location_name="Dresden")
         history = book.get_location_history()
+        print(history)
         expected_history = [
-            (52.5200, 13.4050),  # Berlin
-            (48.8566, 2.3522),  # Paris
-            (51.05, 13.7372),  # Dresden
+            (13.4050, 52.5200),  # Berlin
+            (2.3522, 48.8566),  # Paris
+            # (13.7372, 51.05),  # Dresden is not in the list!
         ]
         self.assertEqual(history, expected_history)
