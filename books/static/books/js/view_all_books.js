@@ -1,9 +1,9 @@
 let mapVar = true;
 let map;
 let activeBook = null;
+let currentPopup = null;
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
-const toCoord = p => [p.lat, p.lon]; // change if your history uses another shape
 
 function addHistoryLayers() {
   // Reset state, since a new style starts without our source/layers
@@ -37,8 +37,23 @@ function addHistoryLayers() {
       id: 'history-line',
       type: 'line',
       source: 'history',
+      filter: ['==', '$type', 'LineString'],
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: { 'line-color': '#e63946', 'line-width': 3, 'line-opacity': 0.85 },
+    });
+  }
+  if (!map.getLayer('history-points')) {
+    map.addLayer({
+      id: 'history-points',
+      type: 'circle',
+      source: 'history',
+      filter: ['==', '$type', 'Point'],
+      paint: {
+        'circle-radius': 6,
+        'circle-color': '#ffffff',
+        'circle-stroke-color': '#e63946',
+        'circle-stroke-width': 3,
+      },
     });
   }
 
@@ -60,6 +75,17 @@ function addHistoryLayers() {
   }
 }
 
+function trackPopup(popup) {
+  popup.on('open', () => {
+    if (currentPopup && currentPopup !== popup) currentPopup.remove();
+    currentPopup = popup;
+  });
+  popup.on('close', () => {
+    if (currentPopup === popup) currentPopup = null;
+  });
+  return popup;
+}
+
 function clearLocationHistory() {
   activeBook = null;
   const src = map.getSource('history');
@@ -73,20 +99,32 @@ function toggleLocationHistory(book) {
   }
 
   const coords = []
+  const pointFeatures = []
   book.location_history.forEach(b => {
     coords.push([b[0], b[1]]);
+    pointFeatures.push({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [b[0], b[1]] },
+    });
   })
+  coords.push([book.lon, book.lat]);
 
   if (coords.length < 2) {
     clearLocationHistory();
     return;
   }
-  console.log("Coords for book:", coords);
 
   activeBook = book;
   map.getSource('history').setData({
-    type: 'Feature',
-    geometry: { type: 'LineString', coordinates: coords },
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: coords },
+        properties: {},
+      },
+      ...pointFeatures,
+    ],
   });
 }
 
@@ -131,8 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([m.lon, m.lat])
       .setPopup(
-        new maplibregl.Popup().setHTML(
-          '<b>' + m.author + ': ' + m.title + '</b><br> (' + m.location_name + ')'
+        trackPopup(
+          new maplibregl.Popup().setHTML(
+            '<b>' + m.author + ': ' + m.title + '</b><br> (' + m.location_name + ')'
+          )
         )
       )
       .addTo(map);
