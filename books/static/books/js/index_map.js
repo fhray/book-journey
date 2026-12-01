@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const markers = JSON.parse(
     document.getElementById('markers-data').textContent
   );
+  if (!markers || markers.length === 0) {
+    return;
+  }
   last_marker = markers[markers.length - 1];
   map = new maplibregl.Map({
       container: 'map',
