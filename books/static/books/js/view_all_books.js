@@ -187,4 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       newMarker.togglePopup();
     });
   });
+  if (focused >= 1) {
+    map.once('load', () => toggleLocationHistory(focused_book));
+  }
 });
