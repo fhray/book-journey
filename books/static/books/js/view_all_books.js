@@ -126,6 +126,12 @@ function toggleLocationHistory(book) {
       ...pointFeatures,
     ],
   });
+  // fit the map to the location history
+  const bounds = coords.reduce(
+    (b, c) => b.extend(c),
+    new maplibregl.LngLatBounds(coords[0], coords[0])
+  );
+  map.fitBounds(bounds, { padding: 80, maxZoom: 8 });
 }
 
 function toggleMapStyle() {
