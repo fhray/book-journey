@@ -148,7 +148,15 @@ class Book(models.Model):
         """Get the location history of a book as a list of (longitude, latitude) tuples. Doesn't include the current location!"""
         checkins = self.checkins.order_by("checkin_time")[::1]
         checkins = checkins[:-1]  # Exclude the latest check-in
-        return [(checkin.location.x, checkin.location.y) for checkin in checkins]
+        return [
+            {
+                "lon": checkin.location.x,
+                "lat": checkin.location.y,
+                "locationName": checkin.location_name,
+                "date": checkin.checkin_date.strftime("%d.%m.%Y"),
+            }
+            for checkin in checkins
+        ]
 
     list_of_readers.fget.short_description = "Readers"
 

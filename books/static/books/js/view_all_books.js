@@ -101,10 +101,11 @@ function toggleLocationHistory(book) {
   const coords = []
   const pointFeatures = []
   book.location_history.forEach(b => {
-    coords.push([b[0], b[1]]);
+    coords.push([b.lon, b.lat]);
     pointFeatures.push({
       type: 'Feature',
-      geometry: { type: 'Point', coordinates: [b[0], b[1]] },
+      geometry: { type: 'Point', coordinates: [b.lon, b.lat] },
+      properties: { locationName: b.locationName, date: b.date },
     });
   })
   coords.push([book.lon, book.lat]);
@@ -166,8 +167,28 @@ document.addEventListener('DOMContentLoaded', () => {
   // Runs on first load and after every setStyle()
   map.on('style.load', addHistoryLayers);
 
-  // Clicking empty map clears the line
-  map.on('click', clearLocationHistory);
+  map.on('click', 'history-points', e => {
+    const { locationName, date } = e.features[0].properties;
+    trackPopup(
+      new maplibregl.Popup()
+        .setLngLat(e.features[0].geometry.coordinates)
+        .setHTML('<p class="book-popup-location">📍 ' + locationName + '</p>'  + 
+          '<p class="book-popup-author"> on '  + date + '</p>')
+        .addTo(map)
+    );
+  });
+  map.on('mouseenter', 'history-points', () => {
+    map.getCanvas().style.cursor = 'pointer';
+  });
+  map.on('mouseleave', 'history-points', () => {
+    map.getCanvas().style.cursor = '';
+  });
+
+  // Clicking empty map clears the line (but not when clicking a dot)
+  map.on('click', e => {
+    const hit = map.queryRenderedFeatures(e.point, { layers: ['history-points'] });
+    if (!hit.length) clearLocationHistory();
+  });
 
   markers.forEach(m => {
     const el = document.createElement('div');
