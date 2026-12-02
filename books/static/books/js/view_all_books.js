@@ -176,8 +176,10 @@ document.addEventListener('DOMContentLoaded', () => {
       .setLngLat([m.lon, m.lat])
       .setPopup(
         trackPopup(
-          new maplibregl.Popup().setHTML(
-            '<b>' + m.author + ': ' + m.title + '</b><br> (' + m.location_name + ')'
+          new maplibregl.Popup({ offset: 14, closeButton: true }).setHTML(
+            '<p class="book-popup-title">' + m.title + '</p>' +
+            '<p class="book-popup-author">' + m.author + '</p>' +
+            '<p class="book-popup-location">📍 ' + m.location_name + '</p>'
           )
         )
       )

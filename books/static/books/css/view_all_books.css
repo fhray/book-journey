@@ -1,0 +1,61 @@
+.maplibregl-popup-content {
+  background: rgba(255, 252, 245, 0.82);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(120, 90, 50, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  padding: 14px 18px;
+  font-family: 'Lora', Georgia, serif;
+  color: #3b2f22;
+  max-width: 260px;
+}
+
+.book-popup-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0 0 2px;
+}
+
+.book-popup-author {
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+  opacity: 0.85;
+}
+
+.book-popup-location {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Close button */
+.maplibregl-popup-close-button {
+  font-size: 18px;
+  color: #3b2f22;
+  padding: 2px 8px;
+  border-radius: 0 12px 0 8px;
+}
+.maplibregl-popup-close-button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Popup tip: match the translucent background for every anchor position */
+.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: rgba(255, 252, 245, 0.82);
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: rgba(255, 252, 245, 0.82);
+}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: rgba(255, 252, 245, 0.82);
+}
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: rgba(255, 252, 245, 0.82);
+}
