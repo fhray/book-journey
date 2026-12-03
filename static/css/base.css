@@ -42,5 +42,15 @@ body {
   width: 100%;
 }
 
-
-
+/* Instagram icon: grey, white on hover, no underline animation */
+.navbar-nav .nav-link.nav-social {
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s ease-in-out;
+}
+.navbar-nav .nav-link.nav-social:hover,
+.navbar-nav .nav-link.nav-social:focus-visible {
+  color: #ffffff;
+}
+.navbar-nav .nav-link.nav-social::after {
+  display: none;
+}
