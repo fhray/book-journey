@@ -16,6 +16,7 @@
   <link href="https://unpkg.com/maplibre-gl@^5.17.0/dist/maplibre-gl.css" rel="stylesheet" />
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="shortcut icon" type="image/png" href="{% static 'images/regan_logo_1_compr.png' %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
   {% block extra_head %}{% endblock %}
 </head>
