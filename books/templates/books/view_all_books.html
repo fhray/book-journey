@@ -11,31 +11,6 @@
 
 
 {% block content %}
-<style>
-#map {
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  height:75vh; 
-  margin-bottom: 10px;
-  /* background: black; */
-  background-image: url("{% static 'books/images/stars2.jpg' %}");
-}
-.book-marker {
-  width: 40px;
-  height: 40px;
-  background-image: url("{% static 'books/images/book-marker.png' %}");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  cursor: pointer;
-  transition: opacity 0.2s ease, filter 0.2s ease;
-}
-.book-marker-dimmed {
-  opacity: 0.35;
-  filter: grayscale(1);
-  pointer-events: none;
-}
-</style>
 <div class="col-sm-12">
   <div class="card border-dark mb-3">
     <div class="card-body text-dark">
