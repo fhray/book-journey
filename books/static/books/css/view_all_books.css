@@ -6,6 +6,7 @@
   /* background: black; */
   background-image: url('../images/stars2.jpg');
 }
+
 .book-marker {
   width: 40px;
   height: 40px;
@@ -21,6 +22,62 @@
   filter: grayscale(1);
   pointer-events: none;
 }
+.book-marker-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #e63946;
+  color: #fff;
+  font: 600 11px/18px sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.book-popup-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  margin: 0 0 2px;
+}
+.book-popup-author {
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+  opacity: 0.85;
+}
+.book-popup-location {
+  font-size: 0.85rem;
+  margin: 0;
+}
+.book-popup-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.book-popup-list button,
+.book-popup-back {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.book-popup-list button:hover,
+.book-popup-back:hover {
+  text-decoration: underline;
+}
+.book-popup-back {
+  font-size: 0.8rem;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
 
 .maplibregl-popup-content {
   background: rgba(255, 252, 245, 0.82);
@@ -33,26 +90,6 @@
   font-family: 'Lora', Georgia, serif;
   color: #3b2f22;
   max-width: 260px;
-}
-
-.book-popup-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 600;
-  font-size: 1.05rem;
-  line-height: 1.25;
-  margin: 0 0 2px;
-}
-
-.book-popup-author {
-  font-style: italic;
-  font-size: 0.9rem;
-  margin: 0 0 8px;
-  opacity: 0.85;
-}
-
-.book-popup-location {
-  font-size: 0.85rem;
-  margin: 0;
 }
 
 /* Close button */
