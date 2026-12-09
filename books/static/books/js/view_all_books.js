@@ -147,11 +147,63 @@ function toggleMapStyle() {
   map.setStyle(newStyle); // 'style.load' below re-adds the layers
 }
 
-function updateMarkerStates() { // dim all non-active books
-  markerEls.forEach((el, book) => {
-    const dimmed = activeBook !== null && book !== activeBook;
+function updateMarkerStates() { // dim all non-active books, this is for a grouped marker
+  markerEls.forEach((books, el) => {
+    const dimmed = activeBook !== null && !books.includes(activeBook);
     el.classList.toggle('book-marker-dimmed', dimmed);
   });
+}
+
+function p(cls, text) {
+  const e = document.createElement('p');
+  e.className = cls;
+  e.textContent = text;
+  return e;
+}
+
+function renderPopup(popup, books, selected) {
+  const box = document.createElement('div');
+
+  if (selected) {
+    // Details of one book, with a way back to the list if several share the spot
+    if (books.length > 1) {
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'book-popup-back';
+      back.textContent = '← ' + books.length + ' books here';
+      back.addEventListener('click', () => {
+        clearLocationHistory();
+        renderPopup(popup, books, null);
+      });
+      box.appendChild(back);
+    }
+    box.append(
+      p('book-popup-title', selected.title),
+      p('book-popup-author', selected.author),
+      p('book-popup-location', '📍 ' + selected.location_name)
+    );
+  } else {
+    // List of books at this location
+    box.appendChild(
+      p('book-popup-location', '📍 ' + books[0].location_name + ' · ' + books.length + ' books')
+    );
+    const list = document.createElement('ul');
+    list.className = 'book-popup-list';
+    books.forEach(b => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = b.title + ' (' + b.author + ')';
+      btn.addEventListener('click', () => {
+        toggleLocationHistory(b);
+        renderPopup(popup, books, b);
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  }
+  popup.setDOMContent(box);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -200,31 +252,51 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!hit.length) clearLocationHistory();
   });
 
+  // Group books that share a location (rounded so near-identical coordinates match too)
+  const groups = new Map();
   markers.forEach(m => {
+    const key = Number(m.lon).toFixed(4) + ',' + Number(m.lat).toFixed(4);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(m);
+  });
+
+  groups.forEach(books => {
     const el = document.createElement('div');
-    markerEls.set(m, el); // store markers in map
     el.className = 'book-marker';
-    const newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
-      .setLngLat([m.lon, m.lat])
-      .setPopup(
-        trackPopup(
-          new maplibregl.Popup({ offset: 14, closeButton: true }).setHTML(
-            '<p class="book-popup-title">' + m.title + '</p>' +
-            '<p class="book-popup-author">' + m.author + '</p>' +
-            '<p class="book-popup-location">📍 ' + m.location_name + '</p>'
-          )
-        )
-      )
+
+    if (books.length > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'book-marker-count';
+      badge.textContent = books.length;
+      el.appendChild(badge);
+    }
+    markerEls.set(el, books);
+
+    const popup = trackPopup(
+      new maplibregl.Popup({ offset: 14, closeButton: true })
+    );
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
+      .setLngLat([books[0].lon, books[0].lat])
+      .setPopup(popup)
       .addTo(map);
 
-    if (focused >= 1 && m === focused_book) {
-      newMarker.togglePopup();
+    // Initial content: single book -> details, several -> list
+    renderPopup(popup, books, books.length === 1 ? books[0] : null);
+
+    if (focused >= 1 && books.includes(focused_book)) {
+      renderPopup(popup, books, focused_book);
+      marker.togglePopup();
     }
 
     el.addEventListener('click', e => {
       e.stopPropagation();
-      toggleLocationHistory(m);
-      newMarker.togglePopup();
+      if (books.length === 1) {
+        toggleLocationHistory(books[0]);
+      } else {
+        // Reopen on the active book if it's from this stack, otherwise on the list
+        renderPopup(popup, books, books.includes(activeBook) ? activeBook : null);
+      }
+      marker.togglePopup();
     });
   });
   if (focused >= 1) {
