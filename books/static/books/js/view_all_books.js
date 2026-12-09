@@ -93,10 +93,10 @@ function clearLocationHistory() {
 }
 
 function toggleLocationHistory(book) {
-  if (activeBook === book) {
-    clearLocationHistory();
-    return;
-  }
+  // if (activeBook === book) {
+  //   clearLocationHistory();
+  //   return;
+  // }
 
   const coords = []
   const pointFeatures = []
@@ -153,7 +153,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (focused >= 1) {
     focused_book = markers[focused - 1];
   }
-
   map = new maplibregl.Map({
     container: 'map',
     style: 'https://demotiles.maplibre.org/globe.json',
@@ -169,13 +168,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   map.on('click', 'history-points', e => {
     const { locationName, date } = e.features[0].properties;
-    trackPopup(
-      new maplibregl.Popup()
-        .setLngLat(e.features[0].geometry.coordinates)
-        .setHTML('<p class="book-popup-location">📍 ' + locationName + '</p>'  + 
-          '<p class="book-popup-author"> on '  + date + '</p>')
-        .addTo(map)
-    );
+    trackPopup(new maplibregl.Popup())
+      .setLngLat(e.features[0].geometry.coordinates)
+      .setHTML(
+        '<p class="book-popup-location">📍 ' + locationName + '</p>' +
+        '<p class="book-popup-author">on ' + date + '</p>'
+      )
+      .addTo(map);
   });
   map.on('mouseenter', 'history-points', () => {
     map.getCanvas().style.cursor = 'pointer';

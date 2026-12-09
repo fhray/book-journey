@@ -153,7 +153,7 @@ class Book(models.Model):
                 "lon": checkin.location.x,
                 "lat": checkin.location.y,
                 "locationName": checkin.location_name,
-                "date": checkin.checkin_date.strftime("%d.%m.%Y"),
+                "date": checkin.checkin_date.strftime("%d/%m/%Y"),
             }
             for checkin in checkins
         ]
