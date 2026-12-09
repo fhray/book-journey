@@ -14,27 +14,37 @@
 </style>
 
 <fieldset>
-    {% if latest_checkin %}
-    <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
-    <p>This books last known location is: <b>{{ latest_checkin.location_name }}</b>, checked in on <b>{{ latest_checkin.checkin_date }}</b> by <b> {% if latest_checkin.by_user %}{{ latest_checkin.by_user }}{% else %}Anonymous{% endif %}</b>.<br>
-        {% if latest_checkin.notes %}
-        They left the following note: <i>"{{ latest_checkin.notes }}"</i><br>
+  <div class="col-sm-12">
+    <div class="card border-dark mb-3">
+      <div class="card-body text-dark overflow-auto">
+        {% if latest_checkin %}
+        <legend><h3>Congrats, you found <b>{{ book.title }}</b> by <b>{{ book.author }}</b>!</h3></legend>
+        <p>This books last known location is: <b>{{ latest_checkin.location_name }}</b>, checked in on <b>{{ latest_checkin.checkin_date }}</b> by <b> {% if latest_checkin.by_user %}{{ latest_checkin.by_user }}{% else %}Anonymous{% endif %}</b>.<br>
+            {% if latest_checkin.notes %}
+            They left the following note: <br>
+              <div style="margin-left: 10px;">
+                <i>"{{ latest_checkin.notes }}"</i>
+              </div>
+              <br>
+            {% endif %}
+        Would you like to update its location?</p>
+        {% else %}
+        <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
+        <p>This book has not been checked in anywhere yet.<br>
+        Would you like to create the first check-in now?</p>
         {% endif %}
-    Would you like to update its location?</p>
-    {% else %}
-    <legend><h3><b>{{ book.title }}</b> by <b>{{ book.author }}</b></h3></legend>
-    <p>This book has not been checked in anywhere yet.<br>
-    Would you like to create the first check-in now?</p>
-    {% endif %}
-    <form id="checkinForm" action="" method="post">
-        {% csrf_token %}
-        {{ form|crispy }}
-        <button type="submit" class="btn btn-outline-dark">Submit</button>
-        <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
-        <input type="hidden" name="confirmed_location_name" value="">
-        <input type="hidden" name="confirmed_lat" value="">
-        <input type="hidden" name="confirmed_lon" value="">
-    </form>
+        <form id="checkinForm" action="" method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-outline-dark">Submit</button>
+            <a href="/books"><button type="button" class="btn btn-outline-dark">Back</button></a>
+            <input type="hidden" name="confirmed_location_name" value="">
+            <input type="hidden" name="confirmed_lat" value="">
+            <input type="hidden" name="confirmed_lon" value="">
+        </form>
+      </div>
+    </div>
+  </div>
 </fieldset>
 
 {% if pending_location_name %}
