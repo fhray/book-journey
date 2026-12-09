@@ -2,12 +2,14 @@ let mapVar = true;
 let map;
 let activeBook = null;
 let currentPopup = null;
+const markerEls = new Map();
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
 
 function addHistoryLayers() {
   // Reset state, since a new style starts without our source/layers
   activeBook = null;
+  updateMarkerStates();
 
   if (!map.getSource('history')) {
     map.addSource('history', { type: 'geojson', data: EMPTY });
@@ -90,6 +92,7 @@ function clearLocationHistory() {
   activeBook = null;
   const src = map.getSource('history');
   if (src) src.setData(EMPTY);
+  updateMarkerStates();
 }
 
 function toggleLocationHistory(book) {
@@ -116,6 +119,7 @@ function toggleLocationHistory(book) {
   }
 
   activeBook = book;
+  updateMarkerStates();
   map.getSource('history').setData({
     type: 'FeatureCollection',
     features: [
@@ -141,6 +145,13 @@ function toggleMapStyle() {
     ? 'https://demotiles.maplibre.org/globe.json'
     : 'https://styles.maptoolkit.org/light.json';
   map.setStyle(newStyle); // 'style.load' below re-adds the layers
+}
+
+function updateMarkerStates() { // dim all non-active books
+  markerEls.forEach((el, book) => {
+    const dimmed = activeBook !== null && book !== activeBook;
+    el.classList.toggle('book-marker-dimmed', dimmed);
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -191,6 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   markers.forEach(m => {
     const el = document.createElement('div');
+    markerEls.set(m, el); // store markers in map
     el.className = 'book-marker';
     const newMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat([m.lon, m.lat])
